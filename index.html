@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Justin Wint — Business Technology Portfolio</title>
+<title>Justin Wint | Data, Cloud Security &amp; Analytics Portfolio</title>
+<meta name="description" content="Justin Wint, Cal Poly Pomona CIS (Fall 2026). Projects in data science, data analytics, cloud security, and AWS cloud engineering. Open to full-time roles." />
+<meta property="og:title" content="Justin Wint | Data, Cloud Security &amp; Analytics Portfolio" />
+<meta property="og:description" content="Projects in data science, analytics, SOC / cloud security, and AWS cloud engineering. Cal Poly Pomona CIS, Fall 2026." />
+<meta property="og:url" content="https://jddubb.github.io/Portfolio-Complete/" />
+<meta property="og:type" content="website" />
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
 <style>
   :root {
@@ -123,6 +128,8 @@
   .hero-inner > *:nth-child(4) { animation-delay: 0.4s; }
   .hero-inner > *:nth-child(5) { animation-delay: 0.5s; }
   .cursor-glow { position: fixed; pointer-events: none; z-index: 9999; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(0,180,216,0.07) 0%, transparent 70%); transform: translate(-50%, -50%); }
+  .track-note { font-size: 0.82rem; color: var(--gray); margin: -1.4rem 0 1.6rem; line-height: 1.6; }
+  .track-note code { font-family: var(--mono); color: var(--cyan); font-size: 0.78rem; }
   @media (max-width: 750px) { .about-grid, .proj-featured { grid-template-columns: 1fr; } .nav-links { gap: 1.2rem; } nav { padding: 0 1.2rem; } }
 </style>
 </head>
@@ -137,24 +144,26 @@
     <li><a href="#experience">Experience</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="resume.pdf" target="_blank" class="resume-link" style="color:var(--cyan);">Resume ↗</a></li>
   </ul>
 </nav>
 
 <div class="hero">
   <div class="hero-inner">
-    <div class="hero-tag">Business Technology and CIS, Cal Poly Pomona</div>
+    <div class="hero-tag">Computer Information Systems, Cal Poly Pomona</div>
     <h1>Justin <em>Wint</em></h1>
-    <h1 style="font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:300;color:var(--gray);margin-top:0.3rem;">Software Developer, Cloud Engineer &amp; Business Intelligence Analyst</h1>
-    <p class="hero-sub">I build enterprise web apps, data pipelines, and BI dashboards that translate raw data into real decisions. Graduating Fall 2026, seeking summer internships in Business Technology, IT, or Software Engineering.</p>
+    <h1 style="font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:300;color:var(--gray);margin-top:0.3rem;">Data Analytics, Data Science &amp; Cloud Security</h1>
+    <p class="hero-sub">I build predictive models, AWS security labs, and BI dashboards that turn raw data and raw logs into decisions. CIS graduate (Fall 2026), open to full-time roles in data analytics, data science, and cloud security / SOC.</p>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary">View My Projects</a>
+      <a href="resume.pdf" target="_blank" class="btn btn-outline resume-link">Download Resume</a>
       <a href="#contact" class="btn btn-outline">Get In Touch</a>
     </div>
     <div class="hero-stats">
-      <div><div class="stat-num">7</div><div class="stat-label">Projects Shipped</div></div>
-      <div><div class="stat-num">5+</div><div class="stat-label">Languages / Stacks</div></div>
-      <div><div class="stat-num">Fall '26</div><div class="stat-label">Graduation</div></div>
-      <div><div class="stat-num">360°</div><div class="stat-label">Business + Tech View</div></div>
+      <div><div class="stat-num">12</div><div class="stat-label">Projects Built</div></div>
+      <div><div class="stat-num">AWS</div><div class="stat-label">Academy Cloud Foundations</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Focus Areas</div></div>
+      <div><div class="stat-num">Fall '26</div><div class="stat-label">B.S. CIS Graduate</div></div>
     </div>
   </div>
 </div>
@@ -163,10 +172,65 @@
   <div class="section-label">// 02. projects</div>
   <h2>What I've <span>Built</span></h2>
   <div class="filter-bar">
-    <button class="filter-btn active" onclick="filterProjects('all',this)">All Projects</button>
-    <button class="filter-btn" onclick="filterProjects('web',this)">Web Dev</button>
-    <button class="filter-btn" onclick="filterProjects('data',this)">Data / BI</button>
-    <button class="filter-btn" onclick="filterProjects('java',this)">Java / OOP</button>
+    <button class="filter-btn active" data-filter="all" onclick="filterProjects('all',this)">All Projects</button>
+    <button class="filter-btn" data-filter="data" onclick="filterProjects('data',this)">Data Science &amp; Analytics</button>
+    <button class="filter-btn" data-filter="security" onclick="filterProjects('security',this)">Cloud Security / SOC</button>
+    <button class="filter-btn" data-filter="cloud" onclick="filterProjects('cloud',this)">Cloud Engineering</button>
+    <button class="filter-btn" data-filter="web" onclick="filterProjects('web',this)">Software &amp; Web</button>
+  </div>
+
+  <!-- FEATURED: AWS THREAT DETECTION LAB -->
+  <div class="proj-featured" data-cat="security cloud">
+    <div>
+      <span class="featured-badge">✦ FEATURED PROJECT</span>
+      <div class="proj-featured-title">AWS Threat Detection &amp; Response Lab</div>
+      <div class="proj-featured-role">Cloud Security  |  SOC Analyst</div>
+      <p class="proj-featured-desc">A cloud security monitoring lab deployed entirely as code. Terraform stands up AWS-native detection services, routes findings into automated alerts, and pairs them with a written incident response runbook so each alert has a documented triage path.</p>
+      <ul class="proj-highlights">
+        <li>Infrastructure as Code with Terraform for repeatable deployment and teardown of the full detection stack</li>
+        <li>Threat detection and posture monitoring with Amazon GuardDuty, AWS Security Hub, and AWS CloudTrail</li>
+        <li>Automated alert routing through Amazon EventBridge rules and SNS notifications</li>
+        <li>Incident response runbook covering triage, investigation, containment, and documentation steps</li>
+      </ul>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.2rem;">
+        <!-- TODO: replace with the repo URL -->
+        <a href="https://github.com/Jddubb" target="_blank" class="proj-link-btn primary">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="proj-featured-right">
+      <div class="proj-stat-box"><div class="proj-stat-num">IaC</div><div class="proj-stat-label">Entire lab defined and deployed with Terraform</div></div>
+      <div class="proj-stat-box"><div class="proj-stat-num">Detect → Alert</div><div class="proj-stat-label">GuardDuty and Security Hub findings routed to SNS via EventBridge</div></div>
+      <div class="proj-stat-box"><div class="proj-stat-num">IR Runbook</div><div class="proj-stat-label">Documented response playbook for each alert type</div></div>
+      <div class="proj-tags" style="margin-top:0.5rem;">
+        <span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">GuardDuty</span><span class="tag">Security Hub</span><span class="tag">CloudTrail</span><span class="tag">EventBridge</span><span class="tag">SNS</span><span class="tag">Incident Response</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED: CUSTOMER CHURN -->
+  <div class="proj-featured" data-cat="data">
+    <div>
+      <span class="featured-badge">✦ FEATURED PROJECT</span>
+      <div class="proj-featured-title">Customer Churn Prediction</div>
+      <div class="proj-featured-role">Data Scientist  |  Machine Learning</div>
+      <p class="proj-featured-desc">An end-to-end classification pipeline that predicts which customers are likely to churn, built so a retention team could act on the output by focusing outreach on the customers most at risk.</p>
+      <ul class="proj-highlights">
+        <li>scikit-learn pipeline covering preprocessing, feature engineering, model training, and evaluation</li>
+        <li>Classification models compared on standard metrics to select the best performer</li>
+        <li>Results framed as business recommendations for customer retention</li>
+      </ul>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.2rem;">
+        <!-- TODO: replace with the repo URL -->
+        <a href="https://github.com/Jddubb" target="_blank" class="proj-link-btn primary">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="proj-featured-right">
+      <div class="proj-stat-box"><div class="proj-stat-num">ML</div><div class="proj-stat-label">Supervised classification pipeline in scikit-learn</div></div>
+      <div class="proj-stat-box"><div class="proj-stat-num">Retention</div><div class="proj-stat-label">Model output translated into who to target and why</div></div>
+      <div class="proj-tags" style="margin-top:0.5rem;">
+        <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">Classification</span><span class="tag">Feature Engineering</span>
+      </div>
+    </div>
   </div>
 
   <!-- FEATURED 1: ELEVATE ATHLETICS -->
@@ -223,13 +287,34 @@
 
   <!-- GRID -->
   <div class="projects-grid">
-    <a class="proj-card" href="https://github.com/Jddubb/Hotel-Reservation-Billing-System" target="_blank" data-cat="java">
+    <!-- TODO: replace href with the repo URL -->
+    <a class="proj-card" href="https://github.com/Jddubb" target="_blank" data-cat="security">
+      <div class="proj-top"><div class="proj-icon">🛡️</div><div class="proj-link-icon">↗</div></div>
+      <div><div class="proj-title">AuthWatch</div><div class="proj-role">SOC Analyst  |  Detection Engineering</div></div>
+      <p class="proj-desc">Python tool that parses authentication logs and runs them through a rule-based detection engine, raising alerts on suspicious login activity such as repeated failures and brute-force patterns.</p>
+      <div class="proj-tags"><span class="tag">Python</span><span class="tag">Log Analysis</span><span class="tag">Detection Rules</span><span class="tag">Alerting</span></div>
+    </a>
+    <!-- TODO: replace href with the repo URL -->
+    <a class="proj-card" href="https://github.com/Jddubb" target="_blank" data-cat="cloud">
+      <div class="proj-top"><div class="proj-icon">☁️</div><div class="proj-link-icon">↗</div></div>
+      <div><div class="proj-title">AWS Cloud Infrastructure Portfolio</div><div class="proj-role">Cloud Engineer</div></div>
+      <p class="proj-desc">Three-part AWS build: a highly available architecture on EC2 and RDS, the same environment written as Terraform IaC, and a CI/CD pipeline that ships code automatically with GitHub Actions, CodePipeline, and CodeDeploy.</p>
+      <div class="proj-tags"><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">EC2</span><span class="tag">RDS</span><span class="tag">S3</span><span class="tag">GitHub Actions</span><span class="tag">CodePipeline</span></div>
+    </a>
+    <!-- TODO: replace href with the repo URL -->
+    <a class="proj-card" href="https://github.com/Jddubb" target="_blank" data-cat="data">
+      <div class="proj-top"><div class="proj-icon">📉</div><div class="proj-link-icon">↗</div></div>
+      <div><div class="proj-title">Retail Sales Demand Forecasting</div><div class="proj-role">Data Scientist  |  Time Series</div></div>
+      <p class="proj-desc">Forecasts retail sales demand by comparing a classical SARIMA model in statsmodels against a gradient boosting model, to support inventory and staffing planning.</p>
+      <div class="proj-tags"><span class="tag">Python</span><span class="tag">statsmodels</span><span class="tag">SARIMA</span><span class="tag">Gradient Boosting</span><span class="tag">Forecasting</span></div>
+    </a>
+    <a class="proj-card" href="https://github.com/Jddubb/Hotel-Reservation-Billing-System" target="_blank" data-cat="web">
       <div class="proj-top"><div class="proj-icon">🏨</div><div class="proj-link-icon">↗</div></div>
       <div><div class="proj-title">Hotel Reservation & Billing System</div><div class="proj-role">Software Developer</div></div>
       <p class="proj-desc">Java OOP solution automating room availability, secure reservation management, and a billing engine with conditional discounts. Delivers 100% financial accuracy across all guest transaction records.</p>
       <div class="proj-tags"><span class="tag">Java</span><span class="tag">OOP</span><span class="tag">Billing Logic</span><span class="tag">Automation</span></div>
     </a>
-    <a class="proj-card" href="https://github.com/Jddubb/Inventory-Management-System" target="_blank" data-cat="java">
+    <a class="proj-card" href="https://github.com/Jddubb/Inventory-Management-System" target="_blank" data-cat="web">
       <div class="proj-top"><div class="proj-icon">📦</div><div class="proj-link-icon">↗</div></div>
       <div><div class="proj-title">Inventory Management System</div><div class="proj-role">Systems Developer</div></div>
       <p class="proj-desc">Scalable Java system with JSON-based data persistence for real-time stock tracking and automated low-stock detection. Information Security best practices applied to local storage architecture.</p>
@@ -241,7 +326,7 @@
       <p class="proj-desc">Multi-year Tableau dashboards analyzing regional sales performance and identifying growth trends. Translates raw datasets into executive-level KPI insights for data-driven business decisions.</p>
       <div class="proj-tags"><span class="tag">Tableau</span><span class="tag">Analytics</span><span class="tag">BI</span><span class="tag">KPIs</span></div>
     </a>
-    <a class="proj-card" href="https://github.com/Jddubb/Burger-Ordering-App" target="_blank" data-cat="java">
+    <a class="proj-card" href="https://github.com/Jddubb/Burger-Ordering-App" target="_blank" data-cat="web">
       <div class="proj-top"><div class="proj-icon">🍔</div><div class="proj-link-icon">↗</div></div>
       <div><div class="proj-title">Burger Ordering Application</div><div class="proj-role">Software Developer</div></div>
       <p class="proj-desc">Modular OOP Java application managing menu, payments, and inventory through distinct class architecture. Git-tracked with optimized inventory logic for high-volume simulation.</p>
@@ -260,11 +345,14 @@
   <div class="section-label">// 03. skills</div>
   <h2>Technical <span>Toolkit</span></h2>
   <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon">🧠</div><div class="skill-name">Data Science &amp; Machine Learning</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Classification, regression, clustering, and time series forecasting tied to business questions.</p><div class="skill-tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">statsmodels</span><span class="tag">SARIMA</span><span class="tag">Gradient Boosting</span></div></div>
+    <div class="skill-card"><div class="skill-icon">☁️</div><div class="skill-name">Cloud Engineering (AWS)</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Highly available AWS environments built as code and shipped through CI/CD.</p><div class="skill-tags"><span class="tag">EC2</span><span class="tag">VPC</span><span class="tag">IAM</span><span class="tag">S3</span><span class="tag">RDS</span><span class="tag">Terraform</span><span class="tag">GitHub Actions</span><span class="tag">CodePipeline</span></div></div>
+    <div class="skill-card"><div class="skill-icon">🛡️</div><div class="skill-name">Security Operations (SOC)</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Log analysis, detection rules, cloud threat monitoring, and incident response.</p><div class="skill-tags"><span class="tag">GuardDuty</span><span class="tag">Security Hub</span><span class="tag">CloudTrail</span><span class="tag">Log Analysis</span><span class="tag">Detection Rules</span><span class="tag">IR Runbooks</span></div></div>
     <div class="skill-card"><div class="skill-icon">⚙️</div><div class="skill-name">Software Development</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Full SDLC from design to deployment with OOP principles and version control.</p><div class="skill-tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">Git</span><span class="tag">OOP</span><span class="tag">SDLC</span></div></div>
     <div class="skill-card"><div class="skill-icon">🌐</div><div class="skill-name">Web & PWA Development</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Enterprise-grade SPAs with offline capability, routing, and real-time data visualization.</p><div class="skill-tags"><span class="tag">AngularJS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Chart.js</span><span class="tag">PWA</span></div></div>
     <div class="skill-card"><div class="skill-icon">📈</div><div class="skill-name">Business Intelligence & Analytics</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">From raw data to executive dashboards: regression, clustering, and optimization.</p><div class="skill-tags"><span class="tag">Tableau</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">Excel</span><span class="tag">CRISP-DM</span></div></div>
     <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">Database & Data Management</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Database design, query optimization, and data integrity across enterprise systems.</p><div class="skill-tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">MS SQL Server</span><span class="tag">JSON</span></div></div>
-    <div class="skill-card"><div class="skill-icon">🔐</div><div class="skill-name">Information Security</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Network defense, encryption, and compliance principles for enterprise infrastructure.</p><div class="skill-tags"><span class="tag">Network Defense</span><span class="tag">Encryption</span><span class="tag">CompTIA S+ (planned)</span></div></div>
+    <div class="skill-card"><div class="skill-icon">🔐</div><div class="skill-name">Information Security</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Network defense, encryption, IAM, and compliance principles for enterprise infrastructure.</p><div class="skill-tags"><span class="tag">Network Defense</span><span class="tag">Encryption</span><span class="tag">IAM Policies</span><span class="tag">Security+ (in progress)</span></div></div>
     <div class="skill-card"><div class="skill-icon">📋</div><div class="skill-name">Business Management</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Bridging tech and business through project management, ROI analysis, and strategy.</p><div class="skill-tags"><span class="tag">Project Mgmt</span><span class="tag">ROI Analysis</span><span class="tag">Linear Programming</span></div></div>
   </div>
 </section>
@@ -277,7 +365,7 @@
     <div class="exp-content">
       <div class="exp-header">
         <div><div class="exp-title">Guest Advocate: Technical Support & Operations</div><div class="exp-company">Target Corporation</div></div>
-        <div class="exp-date">Nov 2023</div>
+        <div class="exp-date">Nov 2023 – Present</div>
       </div>
       <ul class="exp-bullets">
         <li>Resolved 120+ complex guest inquiries per shift, maintaining a 98% satisfaction rating by delivering high-quality technical support and troubleshooting across all system navigation levels.</li>
@@ -295,15 +383,15 @@
   <h2>About <span>Me</span></h2>
   <div class="about-grid">
     <div class="about-text">
-      <p>I'm a Computer Information Systems senior at Cal Poly Pomona, graduating Fall 2026, actively seeking summer internships in Business Technology, Software Development, Cloud Engineering, Business Intelligence, or IT. I bring a 360-degree view of the modern tech ecosystem and I'm ready to contribute from day one.</p>
+      <p>I'm a Computer Information Systems graduate of Cal Poly Pomona (Fall 2026), looking for full-time roles in data analytics, data science, and cloud security. I like problems where the answer is hiding in the data, whether that's a sales forecast, a churn model, or a suspicious pattern in a log file.</p>
       <p>My background sits at the intersection of technical execution and business strategy. I build real software including enterprise web apps, data pipelines, and predictive models, and I understand how to connect those systems to real organizational outcomes. I don't just write code. I think about why it matters to the business.</p>
-      <p>On the cloud side, I've earned my AWS Academy Cloud Foundations badge with hands-on experience configuring EC2 instances, setting up isolated VPC networks, and securing S3 storage using strict IAM policies and encryption protocols. I'm actively building toward my AWS Certified Cloud Practitioner to go even deeper into cloud architecture and infrastructure.</p>
-      <p>My NBA BI project shows I can take a complex, multi-source data problem through the full analytics lifecycle. My Elevate Athletics PWA shows I can architect production-grade enterprise web systems with real business logic built in.</p>
-      <p>Based in Pomona, CA and open to roles across the greater LA and Inland Empire area, or remote opportunities.</p>
+      <p>On the cloud side, I earned my AWS Academy Cloud Foundations badge and have built on it with hands-on projects: a Terraform-deployed threat detection lab using GuardDuty, Security Hub, and CloudTrail, and a highly available AWS environment with a full CI/CD pipeline. I'm working toward AWS Certified Cloud Practitioner and CompTIA Security+.</p>
+      <p>If you only look at three things: the Churn Prediction and NBA projects show the full data science lifecycle, and the AWS Threat Detection Lab shows how I approach cloud security monitoring.</p>
+      <p>Based in Diamond Bar, CA and open to roles across the greater LA and Inland Empire area, hybrid, or remote.</p>
     </div>
     <div class="about-certs">
       <h3 style="font-size:0.9rem;margin-bottom:1rem;color:var(--gray);font-family:var(--mono);letter-spacing:0.05em;">EDUCATION AND CREDENTIALS</h3>
-      <div class="cert-item"><div class="cert-badge">🎓</div><div><div class="cert-name">B.S. Computer Information Systems</div><div class="cert-status">Cal Poly Pomona · Expected Fall 2026</div></div></div>
+      <div class="cert-item"><div class="cert-badge">🎓</div><div><div class="cert-name">B.S. Computer Information Systems</div><div class="cert-status">Cal Poly Pomona · Fall 2026</div></div></div>
       <div class="cert-item" style="border:1px solid rgba(255,153,0,0.4);border-radius:6px;padding:0.6rem 0.8rem;margin:0.5rem 0;background:rgba(255,153,0,0.05);">
         <div class="cert-badge" style="background:rgba(255,153,0,0.18);">☁️</div>
         <div>
@@ -324,11 +412,12 @@
 <div class="contact-section" id="contact">
   <div class="section-label" style="margin-bottom:0.5rem;">// 06. contact</div>
   <h2>Let's <span>Connect</span></h2>
-  <p>Open to internship opportunities for Summer 2026, feel free to reach out.</p>
+  <p>Open to full-time roles in data analytics, data science, and cloud security. Feel free to reach out.</p>
   <div class="contact-links">
     <button onclick="copyEmail()" class="contact-link" id="email-btn" style="cursor:pointer;background:transparent;">✉ Email Me</button>
     <a href="https://www.linkedin.com/in/justin-wint-58a6b6212/" target="_blank" class="contact-link">🔗 LinkedIn</a>
     <a href="https://github.com/Jddubb" target="_blank" class="contact-link">⌥ GitHub</a>
+    <a href="resume.pdf" target="_blank" class="contact-link resume-link">📄 Resume</a>
   </div>
   <p id="email-confirm" style="font-family:var(--mono);font-size:0.75rem;color:var(--cyan);margin-top:0.8rem;height:1.2rem;transition:opacity 0.3s;opacity:0;"></p>
   <p style="margin-top:0.6rem;font-family:var(--mono);font-size:0.8rem;color:var(--gray);">
@@ -336,7 +425,7 @@
   </p>
 </div>
 
-<footer><span style="color:var(--cyan)">Justin Wint</span> · Business Technology Portfolio · Cal Poly Pomona CIS '26</footer>
+<footer><span style="color:var(--cyan)">Justin Wint</span> · Data, Cloud Security &amp; Analytics Portfolio · Cal Poly Pomona CIS '26</footer>
 
 <script>
   function copyEmail() {
@@ -356,16 +445,28 @@
     const g = document.getElementById('glow');
     g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px';
   });
+  function matches(el, cat) { return cat === 'all' || el.dataset.cat.split(' ').includes(cat); }
   function filterProjects(cat, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    document.querySelectorAll('.proj-card').forEach(c => {
-      c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
-    });
-    document.querySelectorAll('.proj-featured').forEach(c => {
-      c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
-    });
+    document.querySelectorAll('.proj-card').forEach(c => c.classList.toggle('hidden', !matches(c, cat)));
+    document.querySelectorAll('.proj-featured').forEach(c => { c.style.display = matches(c, cat) ? '' : 'none'; });
   }
+  // Track links for tailored resumes: /#data, /#security, /#cloud, /#web
+  function applyHash() {
+    const cat = location.hash.replace('#', '');
+    const btn = document.querySelector('.filter-btn[data-filter="' + cat + '"]');
+    if (btn && cat !== 'all') {
+      filterProjects(cat, btn);
+      document.getElementById('projects').scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', applyHash);
+  window.addEventListener('load', applyHash);
+  // Hide resume links until resume.pdf is uploaded to the repo
+  fetch('resume.pdf', { method: 'HEAD' }).then(r => {
+    if (!r.ok) document.querySelectorAll('.resume-link').forEach(a => (a.closest('li') || a).style.display = 'none');
+  }).catch(() => {});
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
   }, { threshold: 0.1 });
