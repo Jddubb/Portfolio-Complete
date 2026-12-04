@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Westfin Red Team Engagement | Justin Wint</title>
+<meta name="description" content="Case study: a five-phase, full-scope red team engagement against a simulated corporate Active Directory network, from reconnaissance to domain compromise, with detections and a remediation roadmap." />
+<meta property="og:title" content="Westfin Red Team Engagement | Justin Wint" />
+<meta property="og:description" content="Full-scope red team case study: recon, exploitation, privilege escalation, lateral movement, C2, detections, and remediation." />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">JW<span>_dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#role">My Role</a></li>
+    <li><a href="#phases">Phases</a></li>
+    <li><a href="#chain">Attack Chain</a></li>
+    <li><a href="#defense">Detections</a></li>
+    <li><a href="index.html#projects">All Projects</a></li>
+  </ul>
+</nav>
+
+<header class="cs-hero">
+  <a href="index.html#security" class="cs-back">← Back to security projects</a>
+  <div class="section-label">// case study · cybersecurity</div>
+  <h1>Westfin Corporation: Full-Scope <em style="color:var(--cyan);font-style:normal;">Red Team</em> Engagement</h1>
+  <div class="cs-meta">
+    <span class="tag">CIS 4710 Information Security Capstone</span>
+    <span class="tag">Fall 2026</span>
+    <span class="tag">Team of 5</span>
+    <span class="tag">Authorized, isolated lab</span>
+    <span class="tag">MITRE ATT&amp;CK</span>
+  </div>
+  <p class="cs-lead">Over a semester, my team assessed "Westfin Corporation," a simulated company network with web servers, a file server, and an Active Directory domain controller. We started with no inside knowledge and worked through the full attack lifecycle, from scanning to full domain compromise. Then we wrote it up the way a consulting firm would: what we found, what it means for the business, how a defender could have caught it, and how to fix it.</p>
+  <div class="cs-stats">
+    <div class="proj-stat-box"><div class="proj-stat-num">7</div><div class="proj-stat-label">Hosts in scope: firewall, 3 Linux web servers, file server, app server, domain controller</div></div>
+    <div class="proj-stat-box"><div class="proj-stat-num">4 / 4</div><div class="proj-stat-label">Target systems fully compromised (Domain Admin, root, root, local admin)</div></div>
+    <div class="proj-stat-box"><div class="proj-stat-num">6</div><div class="proj-stat-label">Critical and High findings tied to business impact</div></div>
+    <div class="proj-stat-box"><div class="proj-stat-num">26</div><div class="proj-stat-label">Remediation actions across 24 hour, 1 week, and 1 month timelines</div></div>
+  </div>
+</header>
+
+<section id="role" class="cs-section">
+  <div class="section-label">// my role</div>
+  <h2>What I <span>Owned</span></h2>
+  <div class="role-box">
+    <p>I led the <strong style="color:var(--white);">business and technical impact analysis</strong> for the exploitation phase. For each compromised system (the domain controller, the CRM server, and the finance application server), I translated the technical result into what it would mean for a real company: which data was exposed, which regulations could be triggered, and why some fixes (like rotating the Kerberos krbtgt key twice) had to happen before any other fix would matter. I also worked with the team across every phase, from scanning and enumeration through the final report.</p>
+  </div>
+</section>
+
+<section id="phases" class="cs-section">
+  <div class="section-label">// engagement phases</div>
+  <h2>From Setup to <span>Domain Compromise</span></h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-phase">Lab 1<br>Tooling</div>
+      <div>
+        <div class="tl-title">Attack platform setup</div>
+        <p class="tl-desc">Built a Kali Linux assessment VM with an intercepting proxy, web scanners, and a full vulnerability management stack. When the lab network blocked the OpenVAS feed sync, we pulled the SCAP dataset on an unrestricted connection and loaded it manually to finish the setup.</p>
+        <div class="proj-tags"><span class="tag">Kali Linux</span><span class="tag">Burp Suite</span><span class="tag">OWASP ZAP</span><span class="tag">Gobuster</span><span class="tag">Nikto</span><span class="tag">OpenVAS / GVM</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Lab 2<br>Vuln Assessment</div>
+      <div>
+        <div class="tl-title">Scanning and vulnerability assessment</div>
+        <p class="tl-desc">Discovered all 7 live hosts, ran full 65,535 port scans on each, and scanned with Nessus. Wrote a standalone assessment of the pfSense firewall (admin panel over cleartext HTTP, SSH password auth enabled) and a network report ranking the top 5 risks, led by a Critical OpenSSH exposure on the gateway.</p>
+        <div class="proj-tags"><span class="tag">Nmap</span><span class="tag">Nessus</span><span class="tag">Nikto</span><span class="tag">Burp Suite</span><span class="tag">CVSS</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Lab 3<br>Enumeration</div>
+      <div>
+        <div class="tl-title">Deep enumeration and attack planning</div>
+        <p class="tl-desc">Enumerated SMB, LDAP, FTP, and web apps on 5 priority hosts using anonymous access only. Found an open file share and an anonymous FTP server exposing sensitive files. We also re-checked our own Lab 2 results and corrected two scanner-based claims (the Windows OS version and RDP NLA status) that did not hold up.</p>
+        <div class="proj-tags"><span class="tag">enum4linux</span><span class="tag">smbclient</span><span class="tag">rpcclient</span><span class="tag">NetExec</span><span class="tag">WhatWeb</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Lab 4<br>Exploitation</div>
+      <div>
+        <div class="tl-title">Three independent footholds</div>
+        <p class="tl-desc">Compromised three systems through three different classes of weakness: an unpatched protocol flaw on the domain controller (ZeroLogon, CVE-2020-1472), an abusable file upload in an end-of-life CRM, and a service account credential recovered from an exposed file share.</p>
+        <div class="proj-tags"><span class="tag">Metasploit</span><span class="tag">Impacket</span><span class="tag">Evil-WinRM</span><span class="tag">Impact Analysis</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Lab 5<br>Post-Exploit</div>
+      <div>
+        <div class="tl-title">Privilege escalation and lateral movement</div>
+        <p class="tl-desc">Escalated to root on both Linux servers through misconfigurations (an over-permissive sudo rule and a leftover SUID binary), then moved to the file server with pass-the-hash and proved a second route through an SSH SOCKS pivot. We also documented a dead end with the same level of evidence as the successes.</p>
+        <div class="proj-tags"><span class="tag">Linux PrivEsc</span><span class="tag">Pass-the-Hash</span><span class="tag">Proxychains</span><span class="tag">Windows Event IDs</span></div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">Capstone<br>C2 + Report</div>
+      <div>
+        <div class="tl-title">Command and control, final report</div>
+        <p class="tl-desc">Deployed the Sliver C2 framework over HTTPS to show how a real attacker would keep encrypted, persistent control. Then we consolidated all five labs into an executive-ready red team report with a risk rating, business impact, and a prioritized remediation roadmap.</p>
+        <div class="proj-tags"><span class="tag">Sliver C2</span><span class="tag">HTTPS Beaconing</span><span class="tag">Executive Reporting</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chain" class="cs-section">
+  <div class="section-label">// attack chain</div>
+  <h2>How One Weakness <span>Led Everywhere</span></h2>
+  <div class="chain">
+    <div class="chain-step"><div class="n">01 · RECON</div><div class="t">Exposed services</div><div class="d">Anonymous FTP and an open file share leaked credentials before any exploit was run</div></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-step"><div class="n">02 · INITIAL ACCESS</div><div class="t">3 footholds</div><div class="d">ZeroLogon on the DC, CRM file upload with default admin login, reused service account password</div></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-step"><div class="n">03 · PRIV ESC</div><div class="t">Root on Linux</div><div class="d">Over-permissive sudo rule and a leftover SUID shell</div></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-step"><div class="n">04 · LATERAL</div><div class="t">File server</div><div class="d">Pass-the-hash via a reused local admin password, plus an SSH pivot</div></div>
+    <div class="chain-arrow">→</div>
+    <div class="chain-step end"><div class="n">05 · IMPACT</div><div class="t">Domain compromise</div><div class="d">Every account's credentials, customer CRM data, and finance app keys</div></div>
+  </div>
+  <div class="cs-prose" style="margin-top:1.6rem;">
+    <p>The point of the report was not any single exploit. None of these weaknesses is unusual on its own: default passwords, missing patches, over-privileged service accounts, and a flat network. What made the overall risk <strong>Critical</strong> was that all of them existed at once, so a single entry point could reach everything.</p>
+  </div>
+</section>
+
+<section id="findings" class="cs-section">
+  <div class="section-label">// key findings</div>
+  <h2>Findings and <span>Business Impact</span></h2>
+  <div style="overflow-x:auto;">
+  <table class="find-table">
+    <thead><tr><th>Finding</th><th>Severity</th><th>Why it matters to the business</th></tr></thead>
+    <tbody>
+      <tr><td>Complete domain credential compromise</td><td><span class="sev crit">CRITICAL</span></td><td>Every employee account is compromised, and the krbtgt key allows forged logins that survive normal password resets.</td></tr>
+      <tr><td>Plaintext passwords on anonymous FTP</td><td><span class="sev crit">CRITICAL</span></td><td>Anyone who connected already has every employee's password, and there is no way to know who downloaded it.</td></tr>
+      <tr><td>Unpatched ZeroLogon on the domain controller</td><td><span class="sev crit">CRITICAL</span></td><td>An unauthenticated attacker can take over Active Directory in seconds. The patch had been available for six years.</td></tr>
+      <tr><td>Customer and financial data exposure</td><td><span class="sev high">HIGH</span></td><td>CRM contacts, leads, and emails plus finance app encryption keys were readable, which could trigger breach notification duties.</td></tr>
+      <tr><td>Excessive privileges on Linux servers</td><td><span class="sev high">HIGH</span></td><td>Any foothold on either server became full root access.</td></tr>
+      <tr><td>Local admin password reuse</td><td><span class="sev high">HIGH</span></td><td>One stolen credential opened other machines. Fully preventable with Microsoft LAPS.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="defense" class="cs-section">
+  <div class="section-label">// defender's view</div>
+  <h2>How a SOC Could <span>Catch This</span></h2>
+  <div class="cs-prose"><p>For every technique we used, the report maps out the logs and alerts a security operations team should have had in place, and what was missing.</p></div>
+  <div class="det-grid">
+    <div class="det-card">
+      <h3>ZeroLogon and DCSync</h3>
+      <div class="lbl">Watch for</div>
+      <p>Event IDs 4742 (machine account password change), 5805 and 5723 (Netlogon anomalies), and 4662 with the replication GUID coming from a non-DC host.</p>
+      <div class="lbl">Gap</div>
+      <p>No alerting on Netlogon anomalies or DCSync-style replication.</p>
+    </div>
+    <div class="det-card">
+      <h3>Linux privilege escalation</h3>
+      <div class="lbl">Watch for</div>
+      <p>New uid 0 sessions in auth logs, sudo running find with -exec, and auditd execve rules for root from unexpected parent processes.</p>
+      <div class="lbl">Gap</div>
+      <p>No file integrity monitoring to flag a new SUID binary.</p>
+    </div>
+    <div class="det-card">
+      <h3>Pass-the-hash over WinRM</h3>
+      <div class="lbl">Watch for</div>
+      <p>Event ID 4624 logon type 3 using NTLM instead of Kerberos, 4648, PowerShell logging (4103 and 4104), and WinRM event 91.</p>
+      <div class="lbl">Gap</div>
+      <p>SMB signing off, no NTLM restrictions, reused local admin passwords.</p>
+    </div>
+    <div class="det-card">
+      <h3>SSH pivot and C2</h3>
+      <div class="lbl">Watch for</div>
+      <p>Outbound SSH or port forwarding from a web server, long-lived sessions in netflow, and regular HTTPS beaconing (JA3 fingerprinting, TLS inspection).</p>
+      <div class="lbl">Gap</div>
+      <p>No segmentation or egress filtering on server networks.</p>
+    </div>
+  </div>
+</section>
+
+<section id="remediation" class="cs-section">
+  <div class="section-label">// remediation roadmap</div>
+  <h2>The <span>Fix</span>, in Priority Order</h2>
+  <div class="rem-grid">
+    <div class="rem-card">
+      <div class="rem-when">WITHIN 24 HOURS</div>
+      <h3>Stop the bleeding</h3>
+      <ul><li>Rotate every domain password and the krbtgt key twice, 12+ hours apart</li><li>Patch ZeroLogon, PwnKit, and Baron Samedit</li><li>Delete the plaintext password file and disable anonymous FTP</li><li>Remove the web shell and leftover SUID binary; fix the sudo rule</li></ul>
+    </div>
+    <div class="rem-card">
+      <div class="rem-when">WITHIN 1 WEEK</div>
+      <h3>Close the lateral paths</h3>
+      <ul><li>Deploy LAPS for unique local admin passwords</li><li>Enable SMB signing and restrict NTLM</li><li>Admin tiering so Domain Admin logins stay on secured workstations</li><li>PowerShell and auditd logging</li></ul>
+    </div>
+    <div class="rem-card">
+      <div class="rem-when">WITHIN 1 MONTH</div>
+      <h3>Build real defenses</h3>
+      <ul><li>Segment the web, file server, and domain controller tiers</li><li>EDR on Windows and Linux; MFA for all admins</li><li>Secrets vault, file integrity monitoring, egress controls</li><li>A patch management program with critical-patch SLAs</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section" style="padding-bottom:5rem;">
+  <div class="section-label">// takeaway</div>
+  <h2>What I <span>Learned</span></h2>
+  <div class="cs-prose">
+    <p>Working on the offensive side made the defensive side much clearer to me. Almost every step of this attack would have shown up in logs a SOC already collects, if someone had been alerting on the right event IDs. It also taught me not to trust a scanner's word: re-checking our own Lab 2 results caught two claims that turned out to be wrong.</p>
+  </div>
+  <p class="ethics" style="margin-top:1.6rem;">All testing was done in an isolated, instructor-authorized lab environment under written rules of engagement. "Westfin Corporation" is a fictional training company. Credentials, hashes, network addresses, and exploit code are left out of this page on purpose. The full report is available on request.</p>
+</section>
+
+<div class="contact-section">
+  <h2>Want the <span>Full Report?</span></h2>
+  <p>Happy to walk through the methodology, findings, or detections in an interview.</p>
+  <div class="contact-links">
+    <a href="index.html#contact" class="contact-link">✉ Contact Me</a>
+    <a href="https://www.linkedin.com/in/justin-wint-58a6b6212/" target="_blank" class="contact-link">🔗 LinkedIn</a>
+    <a href="index.html#projects" class="contact-link">← All Projects</a>
+  </div>
+</div>
+
+<footer><span style="color:var(--cyan)">Justin Wint</span> · Data, Cloud Security &amp; Analytics Portfolio · Cal Poly Pomona CIS '26</footer>
+</body>
+</html>

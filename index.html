@@ -10,128 +10,7 @@
 <meta property="og:url" content="https://jddubb.github.io/Portfolio-Complete/" />
 <meta property="og:type" content="website" />
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --navy: #0d1b2a; --cyan: #00b4d8; --cyan2: #48cae4;
-    --white: #f0f4f8; --gray: #8b9aba; --card: #111e30;
-    --border: rgba(0,180,216,0.18);
-    --mono: 'Space Mono', monospace; --sans: 'DM Sans', sans-serif;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--navy); color: var(--white); font-family: var(--sans); overflow-x: hidden; }
-  body::before {
-    content: ''; position: fixed; inset: 0; z-index: 0;
-    background-image: linear-gradient(rgba(0,180,216,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,180,216,0.04) 1px, transparent 1px);
-    background-size: 50px 50px; pointer-events: none;
-  }
-  nav {
-    position: fixed; top: 0; width: 100%; z-index: 100;
-    background: rgba(13,27,42,0.88); backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 0 2.5rem; height: 62px;
-  }
-  .nav-logo { font-family: var(--mono); font-size: 1rem; color: var(--cyan); text-decoration: none; }
-  .nav-logo span { color: var(--white); }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { color: var(--gray); text-decoration: none; font-size: 0.88rem; font-family: var(--mono); transition: color 0.2s; }
-  .nav-links a:hover { color: var(--cyan); }
-  .hero { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; padding: 5rem 2.5rem 4rem; max-width: 1100px; margin: 0 auto; }
-  .hero-inner { max-width: 700px; }
-  .hero-tag { font-family: var(--mono); font-size: 0.78rem; color: var(--cyan); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
-  .hero-tag::before { content: '//'; opacity: 0.5; }
-  h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; line-height: 1.08; color: var(--white); margin-bottom: 0.5rem; }
-  h1 em { color: var(--cyan); font-style: normal; }
-  .hero-sub { font-size: 1.12rem; color: var(--gray); max-width: 560px; margin: 1.2rem 0 2.4rem; line-height: 1.75; }
-  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn { font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.06em; padding: 0.75rem 1.6rem; border-radius: 4px; cursor: pointer; text-decoration: none; transition: all 0.22s; border: none; }
-  .btn-primary { background: var(--cyan); color: var(--navy); font-weight: 700; }
-  .btn-primary:hover { background: var(--cyan2); transform: translateY(-2px); }
-  .btn-outline { border: 1.5px solid var(--border); color: var(--gray); background: transparent; }
-  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
-  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
-  .stat-num { font-family: var(--mono); font-size: 1.8rem; color: var(--cyan); font-weight: 700; }
-  .stat-label { font-size: 0.78rem; color: var(--gray); margin-top: 0.15rem; }
-  section { position: relative; z-index: 1; padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
-  .section-label { font-family: var(--mono); font-size: 0.75rem; color: var(--cyan); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.5rem; }
-  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 2.8rem; color: var(--white); }
-  h2 span { color: var(--cyan); }
-  .filter-bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
-  .filter-btn { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; padding: 0.45rem 1rem; border-radius: 20px; cursor: pointer; border: 1px solid var(--border); color: var(--gray); background: transparent; transition: all 0.2s; }
-  .filter-btn:hover, .filter-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(0,180,216,0.08); }
-  .proj-featured { background: var(--card); border: 1px solid var(--cyan); border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; transition: transform 0.22s; }
-  .proj-featured:hover { transform: translateY(-3px); }
-  .featured-badge { font-family: var(--mono); font-size: 0.65rem; color: var(--cyan); background: rgba(0,180,216,0.12); border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 3px; display: inline-block; margin-bottom: 0.75rem; letter-spacing: 0.08em; }
-  .proj-featured-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
-  .proj-featured-role { font-family: var(--mono); font-size: 0.72rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.9rem; }
-  .proj-featured-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.7; margin-bottom: 1rem; }
-  .proj-highlights { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
-  .proj-highlights li { font-size: 0.83rem; color: var(--gray); padding-left: 1rem; position: relative; line-height: 1.55; }
-  .proj-highlights li::before { content: '▸'; position: absolute; left: 0; color: var(--cyan); font-size: 0.65rem; top: 0.2rem; }
-  .proj-featured-right { display: flex; flex-direction: column; gap: 1rem; }
-  .proj-stat-box { background: rgba(0,180,216,0.06); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; }
-  .proj-stat-num { font-family: var(--mono); font-size: 1.5rem; color: var(--cyan); font-weight: 700; }
-  .proj-stat-label { font-size: 0.75rem; color: var(--gray); margin-top: 0.15rem; }
-  .proj-link-btn { font-family: var(--mono); font-size: 0.72rem; padding: 0.5rem 1rem; border-radius: 4px; text-decoration: none; transition: all 0.2s; display: inline-block; }
-  .proj-link-btn.primary { background: var(--cyan); color: var(--navy); font-weight: 700; }
-  .proj-link-btn.primary:hover { background: var(--cyan2); }
-  .proj-link-btn.secondary { border: 1px solid var(--border); color: var(--gray); }
-  .proj-link-btn.secondary:hover { border-color: var(--cyan); color: var(--cyan); }
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
-  .proj-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.7rem; display: flex; flex-direction: column; gap: 0.9rem; transition: border-color 0.22s, transform 0.22s; text-decoration: none; color: inherit; }
-  .proj-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
-  .proj-card.hidden { display: none; }
-  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; }
-  .proj-icon { font-size: 1.8rem; }
-  .proj-link-icon { color: var(--gray); font-size: 1rem; transition: color 0.2s; }
-  .proj-card:hover .proj-link-icon { color: var(--cyan); }
-  .proj-title { font-size: 1rem; font-weight: 700; }
-  .proj-role { font-family: var(--mono); font-size: 0.7rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
-  .proj-desc { font-size: 0.87rem; color: var(--gray); line-height: 1.65; flex: 1; }
-  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-  .tag { font-family: var(--mono); font-size: 0.65rem; color: var(--cyan); background: rgba(0,180,216,0.1); border: 1px solid rgba(0,180,216,0.2); padding: 0.18rem 0.5rem; border-radius: 3px; }
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
-  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.4rem 1.6rem; transition: border-color 0.22s, transform 0.22s; }
-  .skill-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
-  .skill-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
-  .skill-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
-  .exp-item { display: grid; grid-template-columns: 2px 1fr; gap: 0 1.8rem; margin-bottom: 2.5rem; }
-  .exp-line { background: linear-gradient(to bottom, var(--cyan), transparent); border-radius: 2px; }
-  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
-  .exp-title { font-weight: 700; font-size: 1rem; }
-  .exp-company { color: var(--cyan); font-size: 0.9rem; margin-top: 0.1rem; }
-  .exp-date { font-family: var(--mono); font-size: 0.75rem; color: var(--gray); }
-  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
-  .exp-bullets li { font-size: 0.88rem; color: var(--gray); line-height: 1.65; padding-left: 1rem; position: relative; }
-  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--cyan); font-size: 0.7rem; top: 0.15rem; }
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-  .about-text p { color: var(--gray); margin-bottom: 1rem; line-height: 1.8; font-size: 0.95rem; }
-  .about-certs { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.6rem; }
-  .cert-item { padding: 0.75rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.75rem; }
-  .cert-item:last-child { border-bottom: none; }
-  .cert-badge { width: 28px; height: 28px; border-radius: 50%; background: rgba(0,180,216,0.12); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
-  .cert-name { font-size: 0.88rem; font-weight: 500; }
-  .cert-status { font-family: var(--mono); font-size: 0.68rem; color: var(--cyan); margin-top: 0.1rem; }
-  .contact-section { text-align: center; background: var(--card); border-top: 1px solid var(--border); padding: 4rem 2rem; z-index: 1; position: relative; }
-  .contact-section p { color: var(--gray); margin-bottom: 2rem; }
-  .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
-  .contact-link { font-family: var(--mono); font-size: 0.82rem; color: var(--cyan); text-decoration: none; border: 1px solid var(--border); padding: 0.65rem 1.4rem; border-radius: 4px; transition: all 0.2s; }
-  .contact-link:hover { background: rgba(0,180,216,0.1); border-color: var(--cyan); }
-  footer { text-align: center; padding: 1.5rem; font-family: var(--mono); font-size: 0.72rem; color: var(--gray); z-index: 1; position: relative; border-top: 1px solid var(--border); }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-  .hero-inner > * { animation: fadeUp 0.65s ease both; }
-  .hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
-  .hero-inner > *:nth-child(2) { animation-delay: 0.2s; }
-  .hero-inner > *:nth-child(3) { animation-delay: 0.3s; }
-  .hero-inner > *:nth-child(4) { animation-delay: 0.4s; }
-  .hero-inner > *:nth-child(5) { animation-delay: 0.5s; }
-  .cursor-glow { position: fixed; pointer-events: none; z-index: 9999; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(0,180,216,0.07) 0%, transparent 70%); transform: translate(-50%, -50%); }
-  .track-note { font-size: 0.82rem; color: var(--gray); margin: -1.4rem 0 1.6rem; line-height: 1.6; }
-  .track-note code { font-family: var(--mono); color: var(--cyan); font-size: 0.78rem; }
-  @media (max-width: 750px) { .about-grid, .proj-featured { grid-template-columns: 1fr; } .nav-links { gap: 1.2rem; } nav { padding: 0 1.2rem; } }
-</style>
+<link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
 <div class="cursor-glow" id="glow"></div>
@@ -160,7 +39,7 @@
       <a href="#contact" class="btn btn-outline">Get In Touch</a>
     </div>
     <div class="hero-stats">
-      <div><div class="stat-num">12</div><div class="stat-label">Projects Built</div></div>
+      <div><div class="stat-num">13</div><div class="stat-label">Projects Built</div></div>
       <div><div class="stat-num">AWS</div><div class="stat-label">Academy Cloud Foundations</div></div>
       <div><div class="stat-num">3</div><div class="stat-label">Focus Areas</div></div>
       <div><div class="stat-num">Fall '26</div><div class="stat-label">B.S. CIS Graduate</div></div>
@@ -174,9 +53,36 @@
   <div class="filter-bar">
     <button class="filter-btn active" data-filter="all" onclick="filterProjects('all',this)">All Projects</button>
     <button class="filter-btn" data-filter="data" onclick="filterProjects('data',this)">Data Science &amp; Analytics</button>
-    <button class="filter-btn" data-filter="security" onclick="filterProjects('security',this)">Cloud Security / SOC</button>
+    <button class="filter-btn" data-filter="security" onclick="filterProjects('security',this)">Cybersecurity / SOC</button>
     <button class="filter-btn" data-filter="cloud" onclick="filterProjects('cloud',this)">Cloud Engineering</button>
     <button class="filter-btn" data-filter="web" onclick="filterProjects('web',this)">Software &amp; Web</button>
+  </div>
+
+  <!-- FEATURED: WESTFIN RED TEAM CAPSTONE -->
+  <div class="proj-featured" data-cat="security">
+    <div>
+      <span class="featured-badge">✦ FEATURED · CASE STUDY</span>
+      <div class="proj-featured-title">Westfin Full-Scope Red Team Engagement</div>
+      <div class="proj-featured-role">Cybersecurity Capstone  |  Team of 5  |  Impact Analysis Lead</div>
+      <p class="proj-featured-desc">A semester-long, authorized red team engagement against a simulated corporate Active Directory network. Five phases took us from tooling setup and vulnerability scanning through exploitation, privilege escalation, lateral movement, and C2, ending in an executive-ready report with SOC detections and a prioritized remediation roadmap.</p>
+      <ul class="proj-highlights">
+        <li>Assessed 7 hosts with Nmap, Nessus, Nikto, and Burp Suite; ranked risks by CVSS and business impact</li>
+        <li>Chained default credentials, an exposed file share, and ZeroLogon (CVE-2020-1472) into full domain compromise</li>
+        <li>Led business and technical impact analysis for the domain controller, CRM, and finance servers</li>
+        <li>Mapped every technique to Windows Event IDs and Linux logs a SOC could alert on</li>
+      </ul>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.2rem;">
+        <a href="westfin-red-team.html" class="proj-link-btn primary">Read the Case Study →</a>
+      </div>
+    </div>
+    <div class="proj-featured-right">
+      <div class="proj-stat-box"><div class="proj-stat-num">4 / 4</div><div class="proj-stat-label">Target systems compromised, from web app to Domain Admin</div></div>
+      <div class="proj-stat-box"><div class="proj-stat-num">6</div><div class="proj-stat-label">Critical and High findings tied to business impact</div></div>
+      <div class="proj-stat-box"><div class="proj-stat-num">26</div><div class="proj-stat-label">Remediation actions across 24 hour, 1 week, and 1 month timelines</div></div>
+      <div class="proj-tags" style="margin-top:0.5rem;">
+        <span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Nessus</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span><span class="tag">Impacket</span><span class="tag">Sliver C2</span><span class="tag">Active Directory</span><span class="tag">MITRE ATT&amp;CK</span>
+      </div>
+    </div>
   </div>
 
   <!-- FEATURED: AWS THREAT DETECTION LAB -->
@@ -347,7 +253,8 @@
   <div class="skills-grid">
     <div class="skill-card"><div class="skill-icon">🧠</div><div class="skill-name">Data Science &amp; Machine Learning</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Classification, regression, clustering, and time series forecasting tied to business questions.</p><div class="skill-tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">statsmodels</span><span class="tag">SARIMA</span><span class="tag">Gradient Boosting</span></div></div>
     <div class="skill-card"><div class="skill-icon">☁️</div><div class="skill-name">Cloud Engineering (AWS)</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Highly available AWS environments built as code and shipped through CI/CD.</p><div class="skill-tags"><span class="tag">EC2</span><span class="tag">VPC</span><span class="tag">IAM</span><span class="tag">S3</span><span class="tag">RDS</span><span class="tag">Terraform</span><span class="tag">GitHub Actions</span><span class="tag">CodePipeline</span></div></div>
-    <div class="skill-card"><div class="skill-icon">🛡️</div><div class="skill-name">Security Operations (SOC)</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Log analysis, detection rules, cloud threat monitoring, and incident response.</p><div class="skill-tags"><span class="tag">GuardDuty</span><span class="tag">Security Hub</span><span class="tag">CloudTrail</span><span class="tag">Log Analysis</span><span class="tag">Detection Rules</span><span class="tag">IR Runbooks</span></div></div>
+    <div class="skill-card"><div class="skill-icon">🛡️</div><div class="skill-name">Security Operations (SOC)</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Log analysis, detection rules, cloud threat monitoring, and incident response.</p><div class="skill-tags"><span class="tag">GuardDuty</span><span class="tag">Security Hub</span><span class="tag">CloudTrail</span><span class="tag">Log Analysis</span><span class="tag">Detection Rules</span><span class="tag">IR Runbooks</span><span class="tag">Windows Event IDs</span><span class="tag">MITRE ATT&amp;CK</span></div></div>
+    <div class="skill-card"><div class="skill-icon">🎯</div><div class="skill-name">Penetration Testing</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Authorized assessments from scanning and enumeration through exploitation, with clear reporting.</p><div class="skill-tags"><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Nessus</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span><span class="tag">Impacket</span><span class="tag">Active Directory</span></div></div>
     <div class="skill-card"><div class="skill-icon">⚙️</div><div class="skill-name">Software Development</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Full SDLC from design to deployment with OOP principles and version control.</p><div class="skill-tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">Git</span><span class="tag">OOP</span><span class="tag">SDLC</span></div></div>
     <div class="skill-card"><div class="skill-icon">🌐</div><div class="skill-name">Web & PWA Development</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Enterprise-grade SPAs with offline capability, routing, and real-time data visualization.</p><div class="skill-tags"><span class="tag">AngularJS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Chart.js</span><span class="tag">PWA</span></div></div>
     <div class="skill-card"><div class="skill-icon">📈</div><div class="skill-name">Business Intelligence & Analytics</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">From raw data to executive dashboards: regression, clustering, and optimization.</p><div class="skill-tags"><span class="tag">Tableau</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">Excel</span><span class="tag">CRISP-DM</span></div></div>
@@ -386,7 +293,7 @@
       <p>I'm a Computer Information Systems graduate of Cal Poly Pomona (Fall 2026), looking for full-time roles in data analytics, data science, and cloud security. I like problems where the answer is hiding in the data, whether that's a sales forecast, a churn model, or a suspicious pattern in a log file.</p>
       <p>My background sits at the intersection of technical execution and business strategy. I build real software including enterprise web apps, data pipelines, and predictive models, and I understand how to connect those systems to real organizational outcomes. I don't just write code. I think about why it matters to the business.</p>
       <p>On the cloud side, I earned my AWS Academy Cloud Foundations badge and have built on it with hands-on projects: a Terraform-deployed threat detection lab using GuardDuty, Security Hub, and CloudTrail, and a highly available AWS environment with a full CI/CD pipeline. I'm working toward AWS Certified Cloud Practitioner and CompTIA Security+.</p>
-      <p>If you only look at three things: the Churn Prediction and NBA projects show the full data science lifecycle, and the AWS Threat Detection Lab shows how I approach cloud security monitoring.</p>
+      <p>If you only look at three things: the Churn Prediction and NBA projects show the full data science lifecycle, and the AWS Threat Detection Lab shows how I approach cloud security monitoring. For security roles, my red team capstone case study walks through a full engagement from both the attacker and the defender side.</p>
       <p>Based in Diamond Bar, CA and open to roles across the greater LA and Inland Empire area, hybrid, or remote.</p>
     </div>
     <div class="about-certs">
