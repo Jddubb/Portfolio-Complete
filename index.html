@@ -151,7 +151,7 @@
       <a href="#contact" class="btn btn-outline">Get In Touch</a>
     </div>
     <div class="hero-stats">
-      <div><div class="stat-num">7</div><div class="stat-label">Projects Shipped</div></div>
+      <div><div class="stat-num">8</div><div class="stat-label">Projects Shipped</div></div>
       <div><div class="stat-num">5+</div><div class="stat-label">Languages / Stacks</div></div>
       <div><div class="stat-num">Fall '26</div><div class="stat-label">Graduation</div></div>
       <div><div class="stat-num">360°</div><div class="stat-label">Business + Tech View</div></div>
@@ -164,9 +164,37 @@
   <h2>What I've <span>Built</span></h2>
   <div class="filter-bar">
     <button class="filter-btn active" onclick="filterProjects('all',this)">All Projects</button>
+    <button class="filter-btn" onclick="filterProjects('security',this)">AI / Security</button>
     <button class="filter-btn" onclick="filterProjects('web',this)">Web Dev</button>
     <button class="filter-btn" onclick="filterProjects('data',this)">Data / BI</button>
     <button class="filter-btn" onclick="filterProjects('java',this)">Java / OOP</button>
+  </div>
+
+  <!-- FEATURED: SECURITY TRIAGE AGENT -->
+  <div class="proj-featured" data-cat="security">
+    <div>
+      <span class="featured-badge">✦ FEATURED PROJECT</span>
+      <div class="proj-featured-title">Security Incident Triage Agent</div>
+      <div class="proj-featured-role">AI Agent  |  Security Automation</div>
+      <p class="proj-featured-desc">An AI agent that reads security logs or an Nmap scan from an isolated lab, maps what it finds to MITRE ATT&amp;CK, and drafts a fix. It is designed around the risk that attackers can write to the logs it reads, so a person approves every fix and the agent never runs one.</p>
+      <ul class="proj-highlights">
+        <li>LangGraph workflow that screens logs for prompt injection, analyzes them with Claude, then pauses for human approval before saving a remediation script</li>
+        <li>The model that reads untrusted logs has no tools, so an injected instruction cannot start a scan or run a command</li>
+        <li>MCP server built with the official Python SDK lets clients like Claude Desktop request scans, limited to one private subnet with port and script allowlists</li>
+        <li>24-case injection evaluation that reports both detection rate and false alarms, with known bypasses documented in the README</li>
+      </ul>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.2rem;">
+        <a href="https://github.com/Jddubb/sec-triage-agent" target="_blank" class="proj-link-btn primary">View Code ↗</a>
+      </div>
+    </div>
+    <div class="proj-featured-right">
+      <div class="proj-stat-box"><div class="proj-stat-num">35</div><div class="proj-stat-label">Automated tests covering scan limits, approval, and the MCP server</div></div>
+      <div class="proj-stat-box"><div class="proj-stat-num">24</div><div class="proj-stat-label">Evaluation cases, including attacks the guard is known to miss</div></div>
+      <div class="proj-stat-box"><div class="proj-stat-num">Human</div><div class="proj-stat-label">Approval required before any fix is saved, and nothing runs automatically</div></div>
+      <div class="proj-tags" style="margin-top:0.5rem;">
+        <span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">Claude API</span><span class="tag">MCP</span><span class="tag">Pydantic</span><span class="tag">Nmap</span><span class="tag">MITRE ATT&amp;CK</span>
+      </div>
+    </div>
   </div>
 
   <!-- FEATURED 1: ELEVATE ATHLETICS -->
