@@ -151,7 +151,7 @@
       <a href="#contact" class="btn btn-outline">Get In Touch</a>
     </div>
     <div class="hero-stats">
-      <div><div class="stat-num">8</div><div class="stat-label">Projects Shipped</div></div>
+      <div><div class="stat-num">9</div><div class="stat-label">Projects Shipped</div></div>
       <div><div class="stat-num">5+</div><div class="stat-label">Languages / Stacks</div></div>
       <div><div class="stat-num">Fall '26</div><div class="stat-label">Graduation</div></div>
       <div><div class="stat-num">360°</div><div class="stat-label">Business + Tech View</div></div>
@@ -193,6 +193,32 @@
       <div class="proj-stat-box"><div class="proj-stat-num">Human</div><div class="proj-stat-label">Approval required before any fix is saved, and nothing runs automatically</div></div>
       <div class="proj-tags" style="margin-top:0.5rem;">
         <span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">Claude API</span><span class="tag">MCP</span><span class="tag">Pydantic</span><span class="tag">Nmap</span><span class="tag">MITRE ATT&amp;CK</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED: RED TEAM CAPSTONE -->
+  <div class="proj-featured" data-cat="security" style="border-color:rgba(0,180,216,0.5);">
+    <div>
+      <span class="featured-badge">✦ FEATURED PROJECT</span>
+      <div class="proj-featured-title">Red Team Capstone &amp; Ethical Hacking Labs</div>
+      <div class="proj-featured-role">Ethical Hacking  |  Offensive Security</div>
+      <p class="proj-featured-desc">A five-lab progression and a full-scope capstone engagement against a Windows Active Directory network in an authorized, isolated Proxmox lab. I carried one attack chain from reconnaissance through domain compromise, then documented the business impact and a prioritized remediation plan.</p>
+      <ul class="proj-highlights">
+        <li><strong style="color:var(--white);font-weight:600;">Lab 1, tooling:</strong> configured a Kali Linux toolkit (Burp Suite, OWASP ZAP, Gobuster, Nikto, Greenbone/OpenVAS) with proxy and CA setup for intercepting web traffic</li>
+        <li><strong style="color:var(--white);font-weight:600;">Lab 2, scanning and vulnerability assessment:</strong> mapped 7 live hosts with Nmap and ranked findings with Nessus and Nikto, from a critical OpenSSH exposure to an unauthenticated SMB share and an end-of-life PHP stack</li>
+        <li><strong style="color:var(--white);font-weight:600;">Lab 3, enumeration:</strong> pulled users, shares, and services over SMB, LDAP, and FTP with netexec and enum4linux, surfacing an anonymous share and a leaked domain-user list</li>
+        <li><strong style="color:var(--white);font-weight:600;">Lab 4, exploitation:</strong> a SuiteCRM module-upload RCE, a recovered-credential SSH login, and a ZeroLogon (CVE-2020-1472) domain controller compromise with a full NTDS.dit dump</li>
+        <li><strong style="color:var(--white);font-weight:600;">Lab 5, post-exploitation:</strong> root on two Linux hosts, pass-the-hash lateral movement to the file server, an SSH SOCKS pivot, and a Sliver C2 channel</li>
+        <li><strong style="color:var(--white);font-weight:600;">Capstone:</strong> chained the full attack end to end, then wrote the impact analysis and a prioritized remediation roadmap (24-hour, 1-week, 1-month) mapped to MITRE ATT&amp;CK</li>
+      </ul>
+    </div>
+    <div class="proj-featured-right">
+      <div class="proj-stat-box"><div class="proj-stat-num">CVE-2020-1472</div><div class="proj-stat-label">ZeroLogon domain controller compromise, demonstrated in an isolated lab</div></div>
+      <div class="proj-stat-box"><div class="proj-stat-num">5 + 1</div><div class="proj-stat-label">Hands-on labs plus a full-scope red team capstone</div></div>
+      <div class="proj-stat-box"><div class="proj-stat-num">ATT&amp;CK</div><div class="proj-stat-label">Findings mapped to MITRE ATT&amp;CK with a prioritized remediation roadmap</div></div>
+      <div class="proj-tags" style="margin-top:0.5rem;">
+        <span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Metasploit</span><span class="tag">Nessus</span><span class="tag">Burp Suite</span><span class="tag">Active Directory</span><span class="tag">MITRE ATT&amp;CK</span>
       </div>
     </div>
   </div>
