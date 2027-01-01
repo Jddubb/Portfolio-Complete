@@ -151,7 +151,7 @@
       <a href="#contact" class="btn btn-outline">Get In Touch</a>
     </div>
     <div class="hero-stats">
-      <div><div class="stat-num">9</div><div class="stat-label">Projects Shipped</div></div>
+      <div><div class="stat-num">10</div><div class="stat-label">Projects Shipped</div></div>
       <div><div class="stat-num">5+</div><div class="stat-label">Languages / Stacks</div></div>
       <div><div class="stat-num">Fall '26</div><div class="stat-label">Graduation</div></div>
       <div><div class="stat-num">360°</div><div class="stat-label">Business + Tech View</div></div>
@@ -168,6 +168,7 @@
     <button class="filter-btn" onclick="filterProjects('web',this)">Web Dev</button>
     <button class="filter-btn" onclick="filterProjects('data',this)">Data / BI</button>
     <button class="filter-btn" onclick="filterProjects('java',this)">Java / OOP</button>
+    <button class="filter-btn" onclick="filterProjects('network',this)">Networking</button>
   </div>
 
   <!-- FEATURED: SECURITY TRIAGE AGENT -->
@@ -220,6 +221,32 @@
       <div class="proj-tags" style="margin-top:0.5rem;">
         <span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Metasploit</span><span class="tag">Nessus</span><span class="tag">Burp Suite</span><span class="tag">Active Directory</span><span class="tag">MITRE ATT&amp;CK</span>
       </div>
+    </div>
+  </div>
+
+  <!-- FEATURED: NETWORKING (PACKET TRACER) -->
+  <div class="proj-featured" data-cat="network">
+    <div>
+      <span class="featured-badge">✦ FEATURED PROJECT</span>
+      <div class="proj-featured-title">Routed Multi-Subnet Network</div>
+      <div class="proj-featured-role">Network Configuration  |  Cisco Packet Tracer</div>
+      <p class="proj-featured-desc">I built and configured a three-subnet network in Cisco Packet Tracer, then recorded a full walkthrough. A 2911 router links three 2960 switches, each serving its own subnet of host PCs, with routing between them verified end to end.</p>
+      <ul class="proj-highlights">
+        <li>Wired the topology: one 2911 router to three 2960-24TT switches, each switch serving a separate subnet of PCs</li>
+        <li>Configured the router interfaces over the IOS CLI and assigned IP addressing and subnet masks across all three subnets</li>
+        <li>Set each host's IP configuration, default gateway, and mask so devices could reach other subnets through the router</li>
+        <li>Verified connectivity with ping across subnets (0% loss) and traced the ICMP path device by device in Packet Tracer's simulation mode</li>
+      </ul>
+      <div class="proj-tags" style="margin-top:1.2rem;">
+        <span class="tag">Cisco Packet Tracer</span><span class="tag">Routing</span><span class="tag">Switching</span><span class="tag">IP Addressing</span><span class="tag">IOS CLI</span><span class="tag">ICMP</span>
+      </div>
+    </div>
+    <div class="proj-featured-right">
+      <video controls preload="none" poster="assets/a3-poster.jpg" style="width:100%;border-radius:8px;border:1px solid var(--border);background:#000;display:block;">
+        <source src="assets/a3-network-demo.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="assets/a3-network-demo.mp4" style="color:var(--cyan);">Download it here.</a>
+      </video>
+      <div class="proj-stat-label" style="margin-top:0.2rem;">Full configuration walkthrough, built and narrated by me</div>
     </div>
   </div>
 
