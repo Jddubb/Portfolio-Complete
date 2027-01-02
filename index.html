@@ -3,503 +3,555 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Justin Wint — Business Technology Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<title>Justin Wint — Security, Cloud, Data & Software</title>
 <style>
-  :root {
-    --navy: #0d1b2a; --cyan: #00b4d8; --cyan2: #48cae4;
-    --white: #f0f4f8; --gray: #8b9aba; --card: #111e30;
-    --border: rgba(0,180,216,0.18);
-    --mono: 'Space Mono', monospace; --sans: 'DM Sans', sans-serif;
+  @font-face { font-family:'Bricolage'; src:url('assets/fonts/bricolage-500.woff2') format('woff2'); font-weight:500; font-display:swap; }
+  @font-face { font-family:'Bricolage'; src:url('assets/fonts/bricolage-600.woff2') format('woff2'); font-weight:600; font-display:swap; }
+  @font-face { font-family:'Bricolage'; src:url('assets/fonts/bricolage-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
+  @font-face { font-family:'Geist'; src:url('assets/fonts/geist-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
+  @font-face { font-family:'Geist'; src:url('assets/fonts/geist-500.woff2') format('woff2'); font-weight:500; font-display:swap; }
+  @font-face { font-family:'Geist'; src:url('assets/fonts/geist-600.woff2') format('woff2'); font-weight:600; font-display:swap; }
+  @font-face { font-family:'GeistMono'; src:url('assets/fonts/geistmono-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
+  @font-face { font-family:'GeistMono'; src:url('assets/fonts/geistmono-500.woff2') format('woff2'); font-weight:500; font-display:swap; }
+
+  :root{
+    --paper:#F3F1EB; --paper2:#E9E6DE; --ink:#131417; --muted:#61636A; --faint:#9A9BA0;
+    --line:#DBD8CF; --line2:#C8C4B9; --accent:#3A34E0; --accent-soft:#ECEBFB; --ink-bg:#131417;
+    --display:'Bricolage',sans-serif; --sans:'Geist',sans-serif; --mono:'GeistMono',monospace;
+    --max:1140px;
   }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--navy); color: var(--white); font-family: var(--sans); overflow-x: hidden; }
-  body::before {
-    content: ''; position: fixed; inset: 0; z-index: 0;
-    background-image: linear-gradient(rgba(0,180,216,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,180,216,0.04) 1px, transparent 1px);
-    background-size: 50px 50px; pointer-events: none;
+  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; border-top:3px solid var(--ink); }
+  body::after{ content:''; position:fixed; inset:0; z-index:9999; pointer-events:none; opacity:0.028; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  a{ color:inherit; }
+  ::selection{ background:var(--accent); color:#fff; }
+
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 2.2rem; }
+
+  /* nav */
+  nav{ position:sticky; top:0; z-index:50; background:rgba(246,245,242,0.82); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .nav-in{ max-width:var(--max); margin:0 auto; padding:0 2.2rem; height:66px; display:flex; align-items:center; justify-content:space-between; }
+  .brand{ font-family:var(--display); font-weight:700; font-size:1.12rem; letter-spacing:-0.02em; text-decoration:none; }
+  .nav-links{ display:flex; gap:2rem; align-items:center; list-style:none; }
+  .nav-links a{ text-decoration:none; color:var(--muted); font-size:0.92rem; transition:color .18s; position:relative; }
+  .nav-links a:not(.nav-cta)::after{ content:''; position:absolute; left:0; right:0; bottom:-5px; height:1.5px; background:var(--ink); transform:scaleX(0); transform-origin:left; transition:transform .24s cubic-bezier(.2,.7,.2,1); }
+  .nav-links a:not(.nav-cta):hover{ color:var(--ink); }
+  .nav-links a:not(.nav-cta):hover::after{ transform:scaleX(1); }
+  .nav-cta{ font-size:0.9rem; font-weight:500; text-decoration:none; color:#fff; background:var(--ink); padding:0.5rem 1.05rem; border-radius:7px; transition:background .18s; }
+  .nav-cta:hover{ background:var(--accent); }
+  @media (max-width:720px){ .nav-links li:not(.nav-cta-li){ display:none; } }
+
+  /* hero */
+  .hero{ padding:3rem 0 4.2rem; border-bottom:1px solid var(--line); }
+  .masthead{ display:flex; justify-content:space-between; align-items:center; gap:1rem; padding-bottom:1.5rem; border-bottom:1px solid var(--line); margin-bottom:3.4rem; flex-wrap:wrap; }
+  .hero-avail{ display:inline-flex; align-items:center; gap:0.55rem; font-size:0.84rem; color:var(--muted); }
+  .mast-meta{ font-family:var(--mono); font-size:0.78rem; color:var(--faint); letter-spacing:0.02em; }
+  .dot{ width:7px; height:7px; border-radius:50%; background:#2FA86A; box-shadow:0 0 0 3px rgba(47,168,106,0.16); }
+  .hero h1{ font-family:var(--display); font-weight:700; font-size:clamp(3.4rem,10vw,7.4rem); line-height:0.94; letter-spacing:-0.042em; }
+  .hero-lede{ font-family:var(--display); font-weight:500; font-size:clamp(1.45rem,3.6vw,2.4rem); line-height:1.14; letter-spacing:-0.025em; color:var(--ink); margin-top:1.4rem; max-width:19ch; }
+  .hero-lede .u{ color:var(--accent); }
+  .hero-body{ font-size:1.06rem; color:var(--muted); max-width:62ch; margin-top:1.5rem; }
+  .hero-actions{ display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:2rem; }
+  .btn{ font-family:var(--sans); font-size:0.95rem; font-weight:500; text-decoration:none; padding:0.72rem 1.4rem; border-radius:8px; transition:all .18s; cursor:pointer; border:1px solid transparent; display:inline-block; }
+  .btn-primary{ background:var(--ink); color:#fff; }
+  .btn-primary:hover{ background:var(--accent); }
+  .btn-ghost{ background:transparent; color:var(--ink); border-color:var(--line2); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+  .hero-focus{ display:flex; flex-wrap:wrap; gap:0 2.6rem; margin-top:3.8rem; }
+  .focus-item{ padding-top:1rem; border-top:2px solid var(--ink); min-width:130px; flex:1; }
+  .focus-item h3{ font-family:var(--display); font-weight:600; font-size:1.02rem; letter-spacing:-0.01em; }
+  .focus-item p{ font-size:0.86rem; color:var(--muted); margin-top:0.25rem; }
+
+  /* section scaffold */
+  section{ padding:5.6rem 0; border-bottom:1px solid var(--line); }
+  .sec-head{ display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-bottom:2.6rem; flex-wrap:wrap; }
+  .sec-head h2{ font-family:var(--display); font-weight:700; font-size:clamp(2rem,4.6vw,3.1rem); letter-spacing:-0.035em; }
+  .sec-note{ font-size:0.9rem; color:var(--faint); max-width:34ch; text-align:right; }
+
+  /* filters */
+  .filters{ display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:2.4rem; }
+  .filter-btn{ font-family:var(--sans); font-size:0.88rem; color:var(--muted); background:transparent; border:1px solid var(--line2); padding:0.42rem 0.95rem; border-radius:20px; cursor:pointer; transition:all .16s; }
+  .filter-btn:hover{ border-color:var(--ink); color:var(--ink); }
+  .filter-btn.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+  /* featured project — editorial block, no card box */
+  .proj{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:2.6rem; padding:3rem 0; border-top:1px solid var(--line); }
+  .proj:first-of-type{ border-top:none; padding-top:0.5rem; }
+  .proj-kicker{ font-size:0.82rem; color:var(--accent); font-weight:500; margin-bottom:0.7rem; }
+  .proj h3{ font-family:var(--display); font-weight:700; font-size:clamp(1.5rem,2.8vw,2rem); line-height:1.05; letter-spacing:-0.025em; }
+  .proj-role{ font-size:0.9rem; color:var(--muted); margin-top:0.4rem; }
+  .proj-desc{ font-size:1rem; color:var(--ink); margin-top:1.1rem; max-width:60ch; }
+  .hl{ list-style:none; margin-top:1.3rem; display:flex; flex-direction:column; gap:0.7rem; }
+  .hl li{ font-size:0.93rem; color:var(--muted); padding-left:1.4rem; position:relative; line-height:1.5; }
+  .hl li::before{ content:''; position:absolute; left:0; top:0.62em; width:7px; height:1px; background:var(--accent); }
+  .hl li strong{ color:var(--ink); font-weight:600; }
+  .hl.seq{ counter-reset:step; }
+  .hl.seq li{ padding-left:2.2rem; }
+  .hl.seq li::before{ counter-increment:step; content:counter(step); top:0; left:0; width:1.4rem; height:1.4rem; background:transparent; color:var(--accent); border:1px solid var(--line2); border-radius:50%; font-family:var(--mono); font-size:0.72rem; display:flex; align-items:center; justify-content:center; }
+  .hl.seq li.cap::before{ content:'★'; border-color:var(--accent); }
+  .links{ display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1.6rem; }
+  .lnk{ font-family:var(--sans); font-size:0.88rem; font-weight:500; text-decoration:none; padding:0.55rem 1.05rem; border-radius:7px; transition:all .16s; }
+  .lnk-fill{ background:var(--ink); color:#fff; }
+  .lnk-fill:hover{ background:var(--accent); }
+  .lnk-out{ border:1px solid var(--line2); color:var(--ink); }
+  .lnk-out:hover{ border-color:var(--ink); }
+  .chips{ display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:1.4rem; }
+  .chip{ font-family:var(--mono); font-size:0.72rem; color:var(--muted); border:1px solid var(--line); padding:0.2rem 0.55rem; border-radius:5px; }
+
+  .proj-side{ display:flex; flex-direction:column; gap:0.2rem; }
+  .metric{ padding:1.05rem 0; border-top:1px solid var(--line); }
+  .metric:first-child{ border-top:none; }
+  .metric-num{ font-family:var(--display); font-weight:700; font-size:1.7rem; letter-spacing:-0.02em; line-height:1; }
+  .metric-num.sm{ font-size:1.12rem; }
+  .metric-cap{ font-size:0.84rem; color:var(--muted); margin-top:0.35rem; }
+  .proj-video{ width:100%; border-radius:10px; border:1px solid var(--line2); background:#000; display:block; }
+  .video-cap{ font-size:0.82rem; color:var(--faint); margin-top:0.55rem; }
+
+  /* small project list */
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:1rem; }
+  .gitem{ padding:1.5rem 0; border-top:1px solid var(--line); text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:0.5rem; }
+  .gitem:nth-child(odd){ padding-right:2rem; }
+  .gitem:nth-child(even){ padding-left:2rem; border-left:1px solid var(--line); }
+  .gitem-top{ display:flex; align-items:baseline; justify-content:space-between; gap:0.6rem; }
+  .gitem h4{ font-family:var(--display); font-weight:600; font-size:1.08rem; letter-spacing:-0.015em; transition:color .16s; }
+  .gitem:hover h4{ color:var(--accent); }
+  .gitem-arrow{ transition:color .16s, transform .2s; }
+  .gitem:hover .gitem-arrow{ color:var(--accent); transform:translateX(3px); }
+  .gitem-role{ font-size:0.82rem; color:var(--muted); }
+  .gitem p{ font-size:0.9rem; color:var(--muted); }
+  .gitem .chips{ margin-top:0.3rem; }
+  .gitem-arrow{ font-size:0.9rem; color:var(--faint); }
+
+  /* skills */
+  .skills{ display:grid; grid-template-columns:1fr 1fr; gap:0; }
+  .skill{ padding:1.6rem 0; border-top:1px solid var(--line); }
+  .skill:nth-child(odd){ padding-right:2.4rem; }
+  .skill:nth-child(even){ padding-left:2.4rem; border-left:1px solid var(--line); }
+  .skill h4{ font-family:var(--display); font-weight:600; font-size:1.12rem; letter-spacing:-0.015em; }
+  .skill p{ font-size:0.9rem; color:var(--muted); margin:0.35rem 0 0.7rem; }
+
+  /* experience */
+  .exp{ padding:1.9rem 0; border-top:1px solid var(--line); display:grid; grid-template-columns:0.3fr 1fr; gap:1.5rem; }
+  .exp-when{ font-family:var(--mono); font-size:0.82rem; color:var(--faint); padding-top:0.3rem; }
+  .exp h4{ font-family:var(--display); font-weight:600; font-size:1.18rem; letter-spacing:-0.015em; }
+  .exp-co{ font-size:0.92rem; color:var(--accent); margin-top:0.15rem; }
+  .exp ul{ list-style:none; margin-top:0.9rem; display:flex; flex-direction:column; gap:0.55rem; }
+  .exp li{ font-size:0.93rem; color:var(--muted); padding-left:1.4rem; position:relative; line-height:1.5; }
+  .exp li::before{ content:''; position:absolute; left:0; top:0.62em; width:7px; height:1px; background:var(--accent); }
+
+  /* about */
+  .about{ display:grid; grid-template-columns:1.25fr 0.75fr; gap:3.4rem; align-items:start; }
+  .about-text p{ color:var(--muted); margin-bottom:1rem; max-width:64ch; }
+  .about-text p strong{ color:var(--ink); font-weight:600; }
+  .creds{ border:1px solid var(--line); border-radius:12px; padding:1.5rem; background:#fff; }
+  .creds h3{ font-family:var(--display); font-size:0.95rem; font-weight:600; margin-bottom:0.4rem; }
+  .cred{ padding:0.85rem 0; border-top:1px solid var(--line); }
+  .cred:first-of-type{ border-top:none; }
+  .cred-name{ font-size:0.94rem; font-weight:500; display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+  .cred-sub{ font-size:0.82rem; color:var(--muted); margin-top:0.15rem; }
+  .cred-sub a{ color:var(--accent); text-decoration:none; }
+  .badge-earned{ font-family:var(--mono); font-size:0.64rem; color:#fff; background:var(--accent); padding:0.12rem 0.42rem; border-radius:4px; letter-spacing:0.03em; }
+  .cred.hl-cred{ background:var(--accent-soft); border:1px solid #D8D6F6; border-radius:8px; padding:0.8rem; margin:0.4rem 0; }
+
+  /* contact — dark, dramatic close */
+  .contact{ text-align:center; border-bottom:none; padding:7rem 0 5.5rem; background:var(--ink-bg); color:var(--paper); }
+  .contact h2{ font-family:var(--display); font-weight:700; font-size:clamp(2.8rem,8vw,5rem); letter-spacing:-0.035em; color:#fff; }
+  .contact p{ color:#9FA0A6; max-width:46ch; margin:1.3rem auto 2.6rem; }
+  .contact-actions{ display:flex; justify-content:center; gap:0.7rem; flex-wrap:wrap; }
+  .contact .btn-primary{ background:#fff; color:var(--ink); }
+  .contact .btn-primary:hover{ background:var(--accent); color:#fff; }
+  .contact .btn-ghost{ color:#fff; border-color:rgba(255,255,255,0.28); }
+  .contact .btn-ghost:hover{ border-color:#fff; background:rgba(255,255,255,0.06); }
+  .confirm{ font-family:var(--mono); font-size:0.8rem; color:#9A95F5; margin-top:1rem; height:1.2rem; opacity:0; transition:opacity .3s; }
+  .manual{ font-size:0.88rem; color:#7C7D84; margin-top:0.6rem; }
+  .manual span{ color:#fff; user-select:all; }
+
+  footer{ padding:2.2rem 0; background:var(--ink-bg); border-top:1px solid rgba(255,255,255,0.08); }
+  .foot-in{ max-width:var(--max); margin:0 auto; padding:0 2.2rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; font-size:0.85rem; color:#6E6F76; }
+
+  /* refinements */
+  .metric-num, .mast-meta, #clock, .foot-coord{ font-variant-numeric:tabular-nums; }
+  .nav-links a.active:not(.nav-cta){ color:var(--ink); }
+  .nav-links a.active:not(.nav-cta)::after{ transform:scaleX(1); background:var(--accent); }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:5px; }
+  .contact{ position:relative; overflow:hidden; }
+  .contact::before{ content:''; position:absolute; left:50%; top:38%; width:min(760px,82vw); aspect-ratio:1; transform:translate(-50%,-50%); background:radial-gradient(circle, rgba(92,86,255,0.28) 0%, rgba(92,86,255,0.06) 38%, transparent 66%); pointer-events:none; }
+  .contact .wrap{ position:relative; z-index:1; }
+  .foot-coord{ font-family:var(--mono); font-size:0.8rem; color:#5E5F66; }
+  @media (max-width:640px){ .foot-coord{ display:none; } }
+  @media (max-width:820px){
+    .proj{ grid-template-columns:1fr; gap:1.8rem; }
+    .about{ grid-template-columns:1fr; gap:2rem; }
+    .grid, .skills{ grid-template-columns:1fr; }
+    .gitem:nth-child(even), .skill:nth-child(even){ padding-left:0; border-left:none; }
+    .gitem:nth-child(odd){ padding-right:0; }
+    .skill:nth-child(odd){ padding-right:0; }
+    .exp{ grid-template-columns:1fr; gap:0.4rem; }
   }
-  nav {
-    position: fixed; top: 0; width: 100%; z-index: 100;
-    background: rgba(13,27,42,0.88); backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 0 2.5rem; height: 62px;
-  }
-  .nav-logo { font-family: var(--mono); font-size: 1rem; color: var(--cyan); text-decoration: none; }
-  .nav-logo span { color: var(--white); }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { color: var(--gray); text-decoration: none; font-size: 0.88rem; font-family: var(--mono); transition: color 0.2s; }
-  .nav-links a:hover { color: var(--cyan); }
-  .hero { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; padding: 5rem 2.5rem 4rem; max-width: 1100px; margin: 0 auto; }
-  .hero-inner { max-width: 700px; }
-  .hero-tag { font-family: var(--mono); font-size: 0.78rem; color: var(--cyan); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
-  .hero-tag::before { content: '//'; opacity: 0.5; }
-  h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; line-height: 1.08; color: var(--white); margin-bottom: 0.5rem; }
-  h1 em { color: var(--cyan); font-style: normal; }
-  .hero-sub { font-size: 1.12rem; color: var(--gray); max-width: 560px; margin: 1.2rem 0 2.4rem; line-height: 1.75; }
-  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn { font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.06em; padding: 0.75rem 1.6rem; border-radius: 4px; cursor: pointer; text-decoration: none; transition: all 0.22s; border: none; }
-  .btn-primary { background: var(--cyan); color: var(--navy); font-weight: 700; }
-  .btn-primary:hover { background: var(--cyan2); transform: translateY(-2px); }
-  .btn-outline { border: 1.5px solid var(--border); color: var(--gray); background: transparent; }
-  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
-  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
-  .stat-num { font-family: var(--mono); font-size: 1.8rem; color: var(--cyan); font-weight: 700; }
-  .stat-label { font-size: 0.78rem; color: var(--gray); margin-top: 0.15rem; }
-  section { position: relative; z-index: 1; padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
-  .section-label { font-family: var(--mono); font-size: 0.75rem; color: var(--cyan); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.5rem; }
-  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 2.8rem; color: var(--white); }
-  h2 span { color: var(--cyan); }
-  .filter-bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
-  .filter-btn { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; padding: 0.45rem 1rem; border-radius: 20px; cursor: pointer; border: 1px solid var(--border); color: var(--gray); background: transparent; transition: all 0.2s; }
-  .filter-btn:hover, .filter-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(0,180,216,0.08); }
-  .proj-featured { background: var(--card); border: 1px solid var(--cyan); border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; transition: transform 0.22s; }
-  .proj-featured:hover { transform: translateY(-3px); }
-  .featured-badge { font-family: var(--mono); font-size: 0.65rem; color: var(--cyan); background: rgba(0,180,216,0.12); border: 1px solid var(--border); padding: 0.2rem 0.6rem; border-radius: 3px; display: inline-block; margin-bottom: 0.75rem; letter-spacing: 0.08em; }
-  .proj-featured-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
-  .proj-featured-role { font-family: var(--mono); font-size: 0.72rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.9rem; }
-  .proj-featured-desc { font-size: 0.9rem; color: var(--gray); line-height: 1.7; margin-bottom: 1rem; }
-  .proj-highlights { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
-  .proj-highlights li { font-size: 0.83rem; color: var(--gray); padding-left: 1rem; position: relative; line-height: 1.55; }
-  .proj-highlights li::before { content: '▸'; position: absolute; left: 0; color: var(--cyan); font-size: 0.65rem; top: 0.2rem; }
-  .proj-featured-right { display: flex; flex-direction: column; gap: 1rem; }
-  .proj-stat-box { background: rgba(0,180,216,0.06); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; }
-  .proj-stat-num { font-family: var(--mono); font-size: 1.5rem; color: var(--cyan); font-weight: 700; }
-  .proj-stat-label { font-size: 0.75rem; color: var(--gray); margin-top: 0.15rem; }
-  .proj-link-btn { font-family: var(--mono); font-size: 0.72rem; padding: 0.5rem 1rem; border-radius: 4px; text-decoration: none; transition: all 0.2s; display: inline-block; }
-  .proj-link-btn.primary { background: var(--cyan); color: var(--navy); font-weight: 700; }
-  .proj-link-btn.primary:hover { background: var(--cyan2); }
-  .proj-link-btn.secondary { border: 1px solid var(--border); color: var(--gray); }
-  .proj-link-btn.secondary:hover { border-color: var(--cyan); color: var(--cyan); }
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
-  .proj-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.7rem; display: flex; flex-direction: column; gap: 0.9rem; transition: border-color 0.22s, transform 0.22s; text-decoration: none; color: inherit; }
-  .proj-card:hover { border-color: var(--cyan); transform: translateY(-4px); }
-  .proj-card.hidden { display: none; }
-  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; }
-  .proj-icon { font-size: 1.8rem; }
-  .proj-link-icon { color: var(--gray); font-size: 1rem; transition: color 0.2s; }
-  .proj-card:hover .proj-link-icon { color: var(--cyan); }
-  .proj-title { font-size: 1rem; font-weight: 700; }
-  .proj-role { font-family: var(--mono); font-size: 0.7rem; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
-  .proj-desc { font-size: 0.87rem; color: var(--gray); line-height: 1.65; flex: 1; }
-  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-  .tag { font-family: var(--mono); font-size: 0.65rem; color: var(--cyan); background: rgba(0,180,216,0.1); border: 1px solid rgba(0,180,216,0.2); padding: 0.18rem 0.5rem; border-radius: 3px; }
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
-  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.4rem 1.6rem; transition: border-color 0.22s, transform 0.22s; }
-  .skill-card:hover { border-color: var(--cyan); transform: translateY(-3px); }
-  .skill-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
-  .skill-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
-  .exp-item { display: grid; grid-template-columns: 2px 1fr; gap: 0 1.8rem; margin-bottom: 2.5rem; }
-  .exp-line { background: linear-gradient(to bottom, var(--cyan), transparent); border-radius: 2px; }
-  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
-  .exp-title { font-weight: 700; font-size: 1rem; }
-  .exp-company { color: var(--cyan); font-size: 0.9rem; margin-top: 0.1rem; }
-  .exp-date { font-family: var(--mono); font-size: 0.75rem; color: var(--gray); }
-  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
-  .exp-bullets li { font-size: 0.88rem; color: var(--gray); line-height: 1.65; padding-left: 1rem; position: relative; }
-  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--cyan); font-size: 0.7rem; top: 0.15rem; }
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-  .about-text p { color: var(--gray); margin-bottom: 1rem; line-height: 1.8; font-size: 0.95rem; }
-  .about-certs { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.6rem; }
-  .cert-item { padding: 0.75rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.75rem; }
-  .cert-item:last-child { border-bottom: none; }
-  .cert-badge { width: 28px; height: 28px; border-radius: 50%; background: rgba(0,180,216,0.12); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; }
-  .cert-name { font-size: 0.88rem; font-weight: 500; }
-  .cert-status { font-family: var(--mono); font-size: 0.68rem; color: var(--cyan); margin-top: 0.1rem; }
-  .contact-section { text-align: center; background: var(--card); border-top: 1px solid var(--border); padding: 4rem 2rem; z-index: 1; position: relative; }
-  .contact-section p { color: var(--gray); margin-bottom: 2rem; }
-  .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
-  .contact-link { font-family: var(--mono); font-size: 0.82rem; color: var(--cyan); text-decoration: none; border: 1px solid var(--border); padding: 0.65rem 1.4rem; border-radius: 4px; transition: all 0.2s; }
-  .contact-link:hover { background: rgba(0,180,216,0.1); border-color: var(--cyan); }
-  footer { text-align: center; padding: 1.5rem; font-family: var(--mono); font-size: 0.72rem; color: var(--gray); z-index: 1; position: relative; border-top: 1px solid var(--border); }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-  .hero-inner > * { animation: fadeUp 0.65s ease both; }
-  .hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
-  .hero-inner > *:nth-child(2) { animation-delay: 0.2s; }
-  .hero-inner > *:nth-child(3) { animation-delay: 0.3s; }
-  .hero-inner > *:nth-child(4) { animation-delay: 0.4s; }
-  .hero-inner > *:nth-child(5) { animation-delay: 0.5s; }
-  .cursor-glow { position: fixed; pointer-events: none; z-index: 9999; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(0,180,216,0.07) 0%, transparent 70%); transform: translate(-50%, -50%); }
-  @media (max-width: 750px) { .about-grid, .proj-featured { grid-template-columns: 1fr; } .nav-links { gap: 1.2rem; } nav { padding: 0 1.2rem; } }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; scroll-behavior:auto; } }
 </style>
 </head>
 <body>
-<div class="cursor-glow" id="glow"></div>
 
 <nav>
-  <a href="#" class="nav-logo">JW<span>_dev</span></a>
-  <ul class="nav-links">
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <div class="nav-in">
+    <a href="#top" class="brand">Justin Wint</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#about">About</a></li>
+      <li class="nav-cta-li"><a href="#contact" class="nav-cta">Get in touch</a></li>
+    </ul>
+  </div>
 </nav>
 
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-tag">Cal Poly Pomona CIS · Class of 2026</div>
-    <h1>Justin <em>Wint</em></h1>
-    <h1 style="font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:300;color:var(--gray);margin-top:0.3rem;">Cybersecurity · Cloud · Data · Software</h1>
-    <p class="hero-sub">I build and secure systems, from security detection and triage tooling to cloud and networking labs, data and BI pipelines, and full-stack apps. Cal Poly Pomona CIS, class of 2026, open to full-time roles across security operations, cloud, data, and software, and to internships.</p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">View My Projects</a>
-      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+<div id="top"></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="masthead">
+      <span class="hero-avail"><span class="dot"></span> Open to full-time roles, and internships</span>
+      <span class="mast-meta">Pomona, CA&nbsp;&nbsp;<span id="clock">—</span></span>
     </div>
-    <div class="hero-stats">
-      <div><div class="stat-num">11</div><div class="stat-label">Projects Shipped</div></div>
-      <div><div class="stat-num">5+</div><div class="stat-label">Languages / Stacks</div></div>
-      <div><div class="stat-num">Fall '26</div><div class="stat-label">Graduation</div></div>
-      <div><div class="stat-num">360°</div><div class="stat-label">Business + Tech View</div></div>
+    <h1>Justin Wint</h1>
+    <p class="hero-lede">I build and <span class="u">secure</span> the systems behind modern software.</p>
+    <p class="hero-body">From security detection and triage tooling to cloud and networking labs, quantitative data pipelines, and full-stack apps. Computer Information Systems, Cal Poly Pomona, class of 2026, open to full-time roles across security operations, cloud, data, and software.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">See the work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
     </div>
-  </div>
-</div>
-
-<section id="projects">
-  <div class="section-label">// 02. projects</div>
-  <h2>What I've <span>Built</span></h2>
-  <div class="filter-bar">
-    <button class="filter-btn active" onclick="filterProjects('all',this)">All Projects</button>
-    <button class="filter-btn" onclick="filterProjects('security',this)">AI / Security</button>
-    <button class="filter-btn" onclick="filterProjects('web',this)">Web Dev</button>
-    <button class="filter-btn" onclick="filterProjects('data',this)">Data / BI</button>
-    <button class="filter-btn" onclick="filterProjects('java',this)">Java / OOP</button>
-    <button class="filter-btn" onclick="filterProjects('network',this)">Networking</button>
-  </div>
-
-  <!-- FEATURED: SECURITY TRIAGE AGENT -->
-  <div class="proj-featured" data-cat="security">
-    <div>
-      <span class="featured-badge">✦ FEATURED PROJECT</span>
-      <div class="proj-featured-title">Security Incident Triage Agent</div>
-      <div class="proj-featured-role">AI Agent  |  Security Automation</div>
-      <p class="proj-featured-desc">An AI agent that reads security logs or an Nmap scan from an isolated lab, maps what it finds to MITRE ATT&amp;CK, and drafts a fix. It is designed around the risk that attackers can write to the logs it reads, so a person approves every fix and the agent never runs one.</p>
-      <ul class="proj-highlights">
-        <li>LangGraph workflow that screens logs for prompt injection, analyzes them with Claude, then pauses for human approval before saving a remediation script</li>
-        <li>The model that reads untrusted logs has no tools, so an injected instruction cannot start a scan or run a command</li>
-        <li>MCP server built with the official Python SDK lets clients like Claude Desktop request scans, limited to one private subnet with port and script allowlists</li>
-        <li>24-case injection evaluation that reports both detection rate and false alarms, with known bypasses documented in the README</li>
-      </ul>
-      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.2rem;">
-        <a href="https://github.com/Jddubb/sec-triage-agent" target="_blank" class="proj-link-btn primary">View Code ↗</a>
-      </div>
-    </div>
-    <div class="proj-featured-right">
-      <div class="proj-stat-box"><div class="proj-stat-num">35</div><div class="proj-stat-label">Automated tests covering scan limits, approval, and the MCP server</div></div>
-      <div class="proj-stat-box"><div class="proj-stat-num">24</div><div class="proj-stat-label">Evaluation cases, including attacks the guard is known to miss</div></div>
-      <div class="proj-stat-box"><div class="proj-stat-num">Human</div><div class="proj-stat-label">Approval required before any fix is saved, and nothing runs automatically</div></div>
-      <div class="proj-tags" style="margin-top:0.5rem;">
-        <span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">Claude API</span><span class="tag">MCP</span><span class="tag">Pydantic</span><span class="tag">Nmap</span><span class="tag">MITRE ATT&amp;CK</span>
-      </div>
+    <div class="hero-focus">
+      <div class="focus-item"><h3>Security</h3><p>SOC, GRC, offensive security</p></div>
+      <div class="focus-item"><h3>Cloud</h3><p>AWS, networking, IaC</p></div>
+      <div class="focus-item"><h3>Data</h3><p>Analytics, BI, quant</p></div>
+      <div class="focus-item"><h3>Software</h3><p>Full-stack, Java, Python</p></div>
     </div>
   </div>
+</header>
 
-  <!-- FEATURED: RED TEAM CAPSTONE -->
-  <div class="proj-featured" data-cat="security" style="border-color:rgba(0,180,216,0.5);">
-    <div>
-      <span class="featured-badge">✦ FEATURED PROJECT</span>
-      <div class="proj-featured-title">Red Team Capstone &amp; Ethical Hacking Labs</div>
-      <div class="proj-featured-role">Ethical Hacking  |  Offensive Security</div>
-      <p class="proj-featured-desc">A five-lab progression and a full-scope capstone engagement against a Windows Active Directory network in an authorized, isolated Proxmox lab. I carried one attack chain from reconnaissance through domain compromise, then documented the business impact and a prioritized remediation plan.</p>
-      <ul class="proj-highlights">
-        <li><strong style="color:var(--white);font-weight:600;">Lab 1, tooling:</strong> configured a Kali Linux toolkit (Burp Suite, OWASP ZAP, Gobuster, Nikto, Greenbone/OpenVAS) with proxy and CA setup for intercepting web traffic</li>
-        <li><strong style="color:var(--white);font-weight:600;">Lab 2, scanning and vulnerability assessment:</strong> mapped 7 live hosts with Nmap and ranked findings with Nessus and Nikto, from a critical OpenSSH exposure to an unauthenticated SMB share and an end-of-life PHP stack</li>
-        <li><strong style="color:var(--white);font-weight:600;">Lab 3, enumeration:</strong> pulled users, shares, and services over SMB, LDAP, and FTP with netexec and enum4linux, surfacing an anonymous share and a leaked domain-user list</li>
-        <li><strong style="color:var(--white);font-weight:600;">Lab 4, exploitation:</strong> a SuiteCRM module-upload RCE, a recovered-credential SSH login, and a ZeroLogon (CVE-2020-1472) domain controller compromise with a full NTDS.dit dump</li>
-        <li><strong style="color:var(--white);font-weight:600;">Lab 5, post-exploitation:</strong> root on two Linux hosts, pass-the-hash lateral movement to the file server, an SSH SOCKS pivot, and a Sliver C2 channel</li>
-        <li><strong style="color:var(--white);font-weight:600;">Capstone:</strong> chained the full attack end to end, then wrote the impact analysis and a prioritized remediation roadmap (24-hour, 1-week, 1-month) mapped to MITRE ATT&amp;CK</li>
-      </ul>
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <p class="sec-note">Eleven shipped projects. Filter by focus, or open any one to see the code, the demo, or the write-up.</p>
     </div>
-    <div class="proj-featured-right">
-      <div class="proj-stat-box"><div class="proj-stat-num">CVE-2020-1472</div><div class="proj-stat-label">ZeroLogon domain controller compromise, demonstrated in an isolated lab</div></div>
-      <div class="proj-stat-box"><div class="proj-stat-num">6</div><div class="proj-stat-label">5 labs and 1 full-scope capstone project</div></div>
-      <div class="proj-stat-box"><div class="proj-stat-num">ATT&amp;CK</div><div class="proj-stat-label">Findings mapped to MITRE ATT&amp;CK with a prioritized remediation roadmap</div></div>
-      <div class="proj-tags" style="margin-top:0.5rem;">
-        <span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Metasploit</span><span class="tag">Nessus</span><span class="tag">Burp Suite</span><span class="tag">Active Directory</span><span class="tag">MITRE ATT&amp;CK</span>
-      </div>
-    </div>
-  </div>
 
-  <!-- FEATURED: NETWORKING (PACKET TRACER) -->
-  <div class="proj-featured" data-cat="network">
-    <div>
-      <span class="featured-badge">✦ FEATURED PROJECT</span>
-      <div class="proj-featured-title">Routed Multi-Subnet Network</div>
-      <div class="proj-featured-role">Network Configuration  |  Cisco Packet Tracer</div>
-      <p class="proj-featured-desc">I built and configured a three-subnet network in Cisco Packet Tracer, then recorded a full walkthrough. A 2911 router links three 2960 switches, each serving its own subnet of host PCs, with routing between them verified end to end.</p>
-      <ul class="proj-highlights">
-        <li>Wired the topology: one 2911 router to three 2960-24TT switches, each switch serving a separate subnet of PCs</li>
-        <li>Configured the router interfaces over the IOS CLI and assigned IP addressing and subnet masks across all three subnets</li>
-        <li>Set each host's IP configuration, default gateway, and mask so devices could reach other subnets through the router</li>
-        <li>Verified connectivity with ping across subnets (0% loss) and traced the ICMP path device by device in Packet Tracer's simulation mode</li>
-      </ul>
-      <div class="proj-tags" style="margin-top:1.2rem;">
-        <span class="tag">Cisco Packet Tracer</span><span class="tag">Routing</span><span class="tag">Switching</span><span class="tag">IP Addressing</span><span class="tag">IOS CLI</span><span class="tag">ICMP</span>
-      </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProjects('all',this)">All</button>
+      <button class="filter-btn" onclick="filterProjects('security',this)">Security</button>
+      <button class="filter-btn" onclick="filterProjects('data',this)">Data &amp; BI</button>
+      <button class="filter-btn" onclick="filterProjects('web',this)">Web</button>
+      <button class="filter-btn" onclick="filterProjects('network',this)">Networking</button>
+      <button class="filter-btn" onclick="filterProjects('java',this)">Java</button>
     </div>
-    <div class="proj-featured-right">
-      <video controls preload="none" poster="assets/a3-poster.jpg" style="width:100%;border-radius:8px;border:1px solid var(--border);background:#000;display:block;">
-        <source src="assets/a3-network-demo.mp4" type="video/mp4">
-        Your browser can't play this video. <a href="assets/a3-network-demo.mp4" style="color:var(--cyan);">Download it here.</a>
-      </video>
-      <div class="proj-stat-label" style="margin-top:0.2rem;">Full configuration walkthrough in Cisco Packet Tracer</div>
-    </div>
-  </div>
 
-  <!-- FEATURED 1: ELEVATE ATHLETICS -->
-  <div class="proj-featured" data-cat="web">
-    <div>
-      <span class="featured-badge">✦ FEATURED PROJECT</span>
-      <div class="proj-featured-title">Elevate Athletics Enterprise Portal</div>
-      <div class="proj-featured-role">Full-Stack Web Developer  |  Progressive Web App (PWA)</div>
-      <p class="proj-featured-desc">A production-grade Progressive Web App simulating a real business ERP system for a fictional athletic wear company. Built with AngularJS for single-page routing, the portal spans 6 fully functional business modules, each powered by live CSV data and interactive Chart.js dashboards that update in real time.</p>
-      <ul class="proj-highlights">
-        <li>AngularJS component architecture with hash-based SPA routing across 6 modules (Finance HQ, Sales Performance, Fan & Customer Relations, Gear Production, Supply Chain, Portal Home) with zero page reloads</li>
-        <li>Real-time Chart.js dashboards (line, bar, doughnut) fed via PapaParse CSV ingestion from GitHub-hosted data, visualizing KPIs like revenue, COGS, net profit, and supply chain performance</li>
-        <li>Service Worker implementation for full offline PWA caching and app installability, demonstrating enterprise-grade reliability and modern web architecture</li>
-        <li>Bootstrap 4 responsive layout with a custom dark-themed enterprise UI, Font Awesome iconography, and orange brand identity</li>
-      </ul>
-      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.2rem;">
-        <a href="https://jddubb.github.io/Project-3-Website/#!/customers" target="_blank" class="proj-link-btn primary">Live Demo ↗</a>
-        <a href="https://github.com/Jddubb" target="_blank" class="proj-link-btn secondary">GitHub ↗</a>
+    <!-- Security Triage Agent -->
+    <article class="proj" data-cat="security">
+      <div>
+        <div class="proj-kicker">Featured — AI agent &amp; security automation</div>
+        <h3>Security Incident Triage Agent</h3>
+        <div class="proj-role">AI agent that reads security logs or an Nmap scan, maps findings to MITRE ATT&amp;CK, and drafts a fix.</div>
+        <p class="proj-desc">Designed around the risk that attackers can write to the logs it reads, so a person approves every fix and the agent never runs one.</p>
+        <ul class="hl">
+          <li>LangGraph workflow that screens logs for prompt injection, analyzes them with Claude, then pauses for human approval before saving a remediation script</li>
+          <li>The model that reads untrusted logs has no tools, so an injected instruction cannot start a scan or run a command</li>
+          <li>MCP server built with the official Python SDK lets clients like Claude Desktop request scans, limited to one private subnet with port and script allowlists</li>
+          <li>24-case injection evaluation that reports both detection rate and false alarms, with known bypasses documented in the README</li>
+        </ul>
+        <div class="links"><a class="lnk lnk-fill" href="https://github.com/Jddubb/sec-triage-agent" target="_blank">View code</a></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">LangGraph</span><span class="chip">Claude API</span><span class="chip">MCP</span><span class="chip">Pydantic</span><span class="chip">Nmap</span><span class="chip">MITRE ATT&amp;CK</span></div>
       </div>
-    </div>
-    <div class="proj-featured-right">
-      <div class="proj-stat-box"><div class="proj-stat-num">6</div><div class="proj-stat-label">Business modules: Finance, Sales, CRM, Production, Supply Chain, Home</div></div>
-      <div class="proj-stat-box"><div class="proj-stat-num">PWA</div><div class="proj-stat-label">Installable app with offline Service Worker caching</div></div>
-      <div class="proj-stat-box"><div class="proj-stat-num">Live</div><div class="proj-stat-label">Hosted on GitHub Pages with real-time CSV data feeds</div></div>
-      <div class="proj-tags" style="margin-top:0.5rem;">
-        <span class="tag">AngularJS</span><span class="tag">Chart.js</span><span class="tag">PWA</span><span class="tag">PapaParse</span><span class="tag">Bootstrap 4</span><span class="tag">Service Worker</span>
-      </div>
-    </div>
-  </div>
+      <aside class="proj-side">
+        <div class="metric"><div class="metric-num">35</div><div class="metric-cap">Automated tests covering scan limits, approval, and the MCP server</div></div>
+        <div class="metric"><div class="metric-num">24</div><div class="metric-cap">Evaluation cases, including attacks the guard is known to miss</div></div>
+        <div class="metric"><div class="metric-num sm">Human-in-the-loop</div><div class="metric-cap">Approval required before any fix is saved; nothing runs automatically</div></div>
+      </aside>
+    </article>
 
-  <!-- FEATURED 2: NBA -->
-  <div class="proj-featured" data-cat="data" style="border-color:rgba(0,180,216,0.5);margin-bottom:2rem;">
-    <div>
-      <span class="featured-badge">✦ FEATURED PROJECT</span>
-      <div class="proj-featured-title">NBA Player Compensation & Performance BI Analysis</div>
-      <div class="proj-featured-role">Business Intelligence Developer  |  Data Science</div>
-      <p class="proj-featured-desc">A full Business Intelligence lifecycle project analyzing whether NBA salaries align with player performance efficiency. Follows the CRISP-DM framework from raw multi-source data ingestion through statistical modeling to prescriptive roster optimization and delivering real, actionable front-office recommendations.</p>
-      <ul class="proj-highlights">
-        <li>Multi-source Python pipeline (nba_api, Pandas, fuzzywuzzy) merging 2,500+ player-season records from Basketball-Reference and Spotrac with a 99.4% name-match accuracy rate via fuzzy string matching</li>
-        <li>Multiple Linear Regression (Adj. R²=.74) identified True Shooting % as the dominant salary predictor: a 1-unit gain corresponds to a 4.2% salary increase, outperforming raw PPG</li>
-        <li>K-Means Clustering (k=4, Silhouette=0.61) revealed a persistent $18–20M salary arbitrage gap between "Efficient Specialist" defenders and overpaid legacy contracts</li>
-        <li>Linear Programming roster optimizer maximized Win Shares under the $140.6M NBA salary cap, projecting 12% more wins than the average playoff team at $15M less in cap spend</li>
-      </ul>
-      <div class="proj-tags" style="margin-top:1.2rem;">
-        <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">Tableau</span><span class="tag">Regression</span><span class="tag">K-Means</span><span class="tag">Linear Programming</span><span class="tag">CRISP-DM</span>
+    <!-- Red Team Capstone -->
+    <article class="proj" data-cat="security">
+      <div>
+        <div class="proj-kicker">Featured — ethical hacking &amp; offensive security</div>
+        <h3>Red Team Capstone &amp; Ethical Hacking Labs</h3>
+        <div class="proj-role">A five-lab progression and a full-scope capstone against a Windows Active Directory network in an authorized, isolated Proxmox lab.</div>
+        <p class="proj-desc">I carried one attack chain from reconnaissance through domain compromise, then documented the business impact and a prioritized remediation plan.</p>
+        <ul class="hl seq">
+          <li><strong>Tooling.</strong> Configured a Kali Linux toolkit (Burp Suite, OWASP ZAP, Gobuster, Nikto, Greenbone/OpenVAS) with proxy and CA setup for intercepting web traffic</li>
+          <li><strong>Scanning and vulnerability assessment.</strong> Mapped 7 live hosts with Nmap and ranked findings with Nessus and Nikto, from a critical OpenSSH exposure to an unauthenticated SMB share</li>
+          <li><strong>Enumeration.</strong> Pulled users, shares, and services over SMB, LDAP, and FTP with netexec and enum4linux, surfacing an anonymous share and a leaked domain-user list</li>
+          <li><strong>Exploitation.</strong> A SuiteCRM module-upload RCE, a recovered-credential SSH login, and a ZeroLogon (CVE-2020-1472) domain controller compromise with a full NTDS.dit dump</li>
+          <li><strong>Post-exploitation.</strong> Root on two Linux hosts, pass-the-hash lateral movement to the file server, an SSH SOCKS pivot, and a Sliver C2 channel</li>
+          <li class="cap"><strong>Capstone.</strong> Chained the full attack end to end, then wrote the impact analysis and a prioritized remediation roadmap mapped to MITRE ATT&amp;CK</li>
+        </ul>
+        <div class="chips"><span class="chip">Kali Linux</span><span class="chip">Nmap</span><span class="chip">Metasploit</span><span class="chip">Nessus</span><span class="chip">Burp Suite</span><span class="chip">Active Directory</span><span class="chip">MITRE ATT&amp;CK</span></div>
       </div>
-    </div>
-    <div class="proj-featured-right">
-      <div class="proj-stat-box"><div class="proj-stat-num">R²=.74</div><div class="proj-stat-label">Regression model: 74% of salary variance explained by efficiency metrics</div></div>
-      <div class="proj-stat-box"><div class="proj-stat-num">$18–20M</div><div class="proj-stat-label">Salary arbitrage gap identified for undervalued defensive specialists</div></div>
-      <div class="proj-stat-box"><div class="proj-stat-num">+12%</div><div class="proj-stat-label">More Win Shares vs. avg playoff team, at $15M less cap spend</div></div>
-    </div>
-  </div>
+      <aside class="proj-side">
+        <div class="metric"><div class="metric-num sm">CVE-2020-1472</div><div class="metric-cap">ZeroLogon domain controller compromise, demonstrated in an isolated lab</div></div>
+        <div class="metric"><div class="metric-num">6</div><div class="metric-cap">Five hands-on labs and one full-scope capstone project</div></div>
+        <div class="metric"><div class="metric-num sm">ATT&amp;CK-mapped</div><div class="metric-cap">Findings tied to MITRE ATT&amp;CK with a prioritized remediation roadmap</div></div>
+      </aside>
+    </article>
 
-  <!-- GRID -->
-  <!-- FEATURED: QUANT TRADING / RESEARCH -->
-  <div class="proj-featured" data-cat="data">
-    <div>
-      <span class="featured-badge">✦ FEATURED PROJECT</span>
-      <div class="proj-featured-title">AI-Assisted Quant Equity Research &amp; Trading System</div>
-      <div class="proj-featured-role">Data Science  ·  Quantitative Finance</div>
-      <p class="proj-featured-desc">A multi-week project for a mock investment bank. I built a trading system and authored quantitative research white papers that select equities from a 14-stock cybersecurity universe, using Python, Google Colab, and AI tools including Claude and Gemini. Academic coursework, not investment advice.</p>
-      <ul class="proj-highlights">
-        <li>Screened a 14-stock cybersecurity equity universe across 82,000+ daily price observations, ranking candidates by risk-adjusted return, CAPM factor regressions, and drawdown</li>
-        <li>Applied GJR-GARCH filtered Monte Carlo simulation, a gradient-boosting and neural-network screen, and Ledoit-Wolf portfolio optimization to build a 90-day thesis with entry, target, and stop levels</li>
-        <li>Directed a trading-system web app in Google AI Studio that ingests trades, pulls Yahoo Finance price data, and tracks progress to target, feeding an ERP layer that attributes outcomes to the underlying research</li>
-        <li>Authored publication-style white papers and one-page summaries, reporting Sharpe and Sortino ratios, Newey-West significance tests, and disclosed tail risk</li>
-      </ul>
-      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.2rem;">
-        <a href="https://cpp-investment-bank-trader-terminal.ai.studio/" target="_blank" class="proj-link-btn primary">Live Trading System ↗</a>
-        <a href="assets/Justin-Wint-FTNT-One-Pager.pdf" target="_blank" class="proj-link-btn primary">One-Page Summary ↗</a>
-        <a href="assets/Justin-Wint-FTNT-White-Paper.pdf" target="_blank" class="proj-link-btn primary">Full White Paper ↗</a>
-        <a href="https://github.com/Jddubb/ftnt-quant-research" target="_blank" class="proj-link-btn primary">Research Notebook ↗</a>
+    <!-- Networking -->
+    <article class="proj" data-cat="network">
+      <div>
+        <div class="proj-kicker">Featured — network configuration</div>
+        <h3>Routed Multi-Subnet Network</h3>
+        <div class="proj-role">A three-subnet network built and configured in Cisco Packet Tracer, with a full recorded walkthrough.</div>
+        <p class="proj-desc">A 2911 router links three 2960 switches, each serving its own subnet of host PCs, with routing between them verified end to end.</p>
+        <ul class="hl">
+          <li>Wired the topology: one 2911 router to three 2960-24TT switches, each switch serving a separate subnet of PCs</li>
+          <li>Configured the router interfaces over the IOS CLI and assigned IP addressing and subnet masks across all three subnets</li>
+          <li>Set each host's IP configuration, default gateway, and mask so devices could reach other subnets through the router</li>
+          <li>Verified connectivity with ping across subnets at 0% loss, and traced the ICMP path device by device in simulation mode</li>
+        </ul>
+        <div class="chips"><span class="chip">Cisco Packet Tracer</span><span class="chip">Routing</span><span class="chip">Switching</span><span class="chip">IP Addressing</span><span class="chip">IOS CLI</span></div>
       </div>
-    </div>
-    <div class="proj-featured-right">
-      <div class="proj-stat-box"><div class="proj-stat-num">14 stocks</div><div class="proj-stat-label">Cybersecurity equity universe screened across 82K+ daily observations</div></div>
-      <div class="proj-stat-box"><div class="proj-stat-num">90-day</div><div class="proj-stat-label">Quant thesis with entry, target, stop, and a dated goal</div></div>
-      <div class="proj-stat-box"><div class="proj-stat-num">AI-built</div><div class="proj-stat-label">Trading system and ERP layer directed with Claude and Gemini</div></div>
-      <div class="proj-tags" style="margin-top:0.5rem;">
-        <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Google Colab</span><span class="tag">Monte Carlo</span><span class="tag">Quant Finance</span><span class="tag">Claude</span><span class="tag">Gemini</span>
-      </div>
-    </div>
-  </div>
+      <aside class="proj-side">
+        <video class="proj-video" controls preload="none" poster="assets/a3-poster.jpg">
+          <source src="assets/a3-network-demo.mp4" type="video/mp4">
+          Your browser can't play this video. <a href="assets/a3-network-demo.mp4">Download it.</a>
+        </video>
+        <div class="video-cap">Full configuration walkthrough in Cisco Packet Tracer</div>
+      </aside>
+    </article>
 
-  <div class="projects-grid">
-    <a class="proj-card" href="https://github.com/Jddubb/Hotel-Reservation-Billing-System" target="_blank" data-cat="java">
-      <div class="proj-top"><div class="proj-icon">🏨</div><div class="proj-link-icon">↗</div></div>
-      <div><div class="proj-title">Hotel Reservation & Billing System</div><div class="proj-role">Software Developer</div></div>
-      <p class="proj-desc">Java OOP solution automating room availability, secure reservation management, and a billing engine with conditional discounts. Delivers 100% financial accuracy across all guest transaction records.</p>
-      <div class="proj-tags"><span class="tag">Java</span><span class="tag">OOP</span><span class="tag">Billing Logic</span><span class="tag">Automation</span></div>
-    </a>
-    <a class="proj-card" href="https://github.com/Jddubb/Inventory-Management-System" target="_blank" data-cat="java">
-      <div class="proj-top"><div class="proj-icon">📦</div><div class="proj-link-icon">↗</div></div>
-      <div><div class="proj-title">Inventory Management System</div><div class="proj-role">Systems Developer</div></div>
-      <p class="proj-desc">Scalable Java system with JSON-based data persistence for real-time stock tracking and automated low-stock detection. Information Security best practices applied to local storage architecture.</p>
-      <div class="proj-tags"><span class="tag">Java</span><span class="tag">JSON</span><span class="tag">InfoSec</span><span class="tag">Data Mgmt</span></div>
-    </a>
-    <a class="proj-card" href="https://public.tableau.com/app/profile/justin.wint4904/viz/GlobalSuperstoreSalesPerformance_17722302365050/Dashboard2?publish=yes" target="_blank" data-cat="data">
-      <div class="proj-top"><div class="proj-icon">📊</div><div class="proj-link-icon">↗</div></div>
-      <div><div class="proj-title">Global Superstore Sales Dashboard</div><div class="proj-role">Data Analyst  |  Tableau Public</div></div>
-      <p class="proj-desc">Multi-year Tableau dashboards analyzing regional sales performance and identifying growth trends. Translates raw datasets into executive-level KPI insights for data-driven business decisions.</p>
-      <div class="proj-tags"><span class="tag">Tableau</span><span class="tag">Analytics</span><span class="tag">BI</span><span class="tag">KPIs</span></div>
-    </a>
-    <a class="proj-card" href="https://github.com/Jddubb/Burger-Ordering-App" target="_blank" data-cat="java">
-      <div class="proj-top"><div class="proj-icon">🍔</div><div class="proj-link-icon">↗</div></div>
-      <div><div class="proj-title">Burger Ordering Application</div><div class="proj-role">Software Developer</div></div>
-      <p class="proj-desc">Modular OOP Java application managing menu, payments, and inventory through distinct class architecture. Git-tracked with optimized inventory logic for high-volume simulation.</p>
-      <div class="proj-tags"><span class="tag">Java</span><span class="tag">OOP</span><span class="tag">Git</span><span class="tag">SDLC</span></div>
-    </a>
-    <a class="proj-card" href="https://jddubb.github.io/Responsive-Web-Sites-Featuring-Jumbotron-/" target="_blank" data-cat="web">
-      <div class="proj-top"><div class="proj-icon">🌐</div><div class="proj-link-icon">↗</div></div>
-      <div><div class="proj-title">Nexus Tech Responsive Website</div><div class="proj-role">Web Developer</div></div>
-      <p class="proj-desc">Production-grade responsive site using Bootstrap 5.3 with glass-morphism UI, CSS animations, and SPA navigation. Mobile-first design with a premium, professional aesthetic.</p>
-      <div class="proj-tags"><span class="tag">Bootstrap 5</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive</span></div>
-    </a>
+    <!-- Quant -->
+    <article class="proj" data-cat="data">
+      <div>
+        <div class="proj-kicker">Featured — data science &amp; quantitative finance</div>
+        <h3>AI-Assisted Quant Equity Research &amp; Trading System</h3>
+        <div class="proj-role">A multi-week project for a mock investment bank: a trading system plus authored quant research. Academic coursework, not investment advice.</div>
+        <p class="proj-desc">Selects equities from a 14-stock cybersecurity universe using Python, Google Colab, and AI tools including Claude and Gemini.</p>
+        <ul class="hl">
+          <li>Screened a 14-stock cybersecurity equity universe across 82,000+ daily price observations, ranking candidates by risk-adjusted return, CAPM factor regressions, and drawdown</li>
+          <li>Applied GJR-GARCH filtered Monte Carlo simulation, a gradient-boosting and neural-network screen, and Ledoit-Wolf portfolio optimization to build a 90-day thesis</li>
+          <li>Directed a trading-system web app in Google AI Studio that ingests trades, pulls Yahoo Finance data, and tracks progress to target, feeding an ERP layer</li>
+          <li>Authored publication-style white papers and one-page summaries, reporting Sharpe and Sortino ratios, Newey-West significance tests, and disclosed tail risk</li>
+        </ul>
+        <div class="links">
+          <a class="lnk lnk-fill" href="https://cpp-investment-bank-trader-terminal.ai.studio/" target="_blank">Live trading system</a>
+          <a class="lnk lnk-out" href="assets/Justin-Wint-FTNT-One-Pager.pdf" target="_blank">One-page summary</a>
+          <a class="lnk lnk-out" href="assets/Justin-Wint-FTNT-White-Paper.pdf" target="_blank">Full white paper</a>
+          <a class="lnk lnk-out" href="https://github.com/Jddubb/ftnt-quant-research" target="_blank">Research notebook</a>
+        </div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Google Colab</span><span class="chip">Monte Carlo</span><span class="chip">Quant Finance</span><span class="chip">Claude</span><span class="chip">Gemini</span></div>
+      </div>
+      <aside class="proj-side">
+        <div class="metric"><div class="metric-num">14 stocks</div><div class="metric-cap">Cybersecurity equity universe screened across 82K+ daily observations</div></div>
+        <div class="metric"><div class="metric-num">90-day</div><div class="metric-cap">Quant thesis with entry, target, stop, and a dated goal</div></div>
+        <div class="metric"><div class="metric-num sm">AI-built</div><div class="metric-cap">Trading system and ERP layer directed with Claude and Gemini</div></div>
+      </aside>
+    </article>
+
+    <!-- Elevate Athletics -->
+    <article class="proj" data-cat="web">
+      <div>
+        <div class="proj-kicker">Featured — full-stack web, progressive web app</div>
+        <h3>Elevate Athletics Enterprise Portal</h3>
+        <div class="proj-role">A production-grade Progressive Web App simulating a business ERP for a fictional athletic-wear company.</div>
+        <p class="proj-desc">Built with AngularJS for single-page routing, the portal spans six business modules, each powered by live CSV data and interactive Chart.js dashboards.</p>
+        <ul class="hl">
+          <li>AngularJS component architecture with hash-based SPA routing across 6 modules (Finance, Sales, CRM, Production, Supply Chain, Home) with zero page reloads</li>
+          <li>Real-time Chart.js dashboards fed via PapaParse CSV ingestion from GitHub-hosted data, visualizing KPIs like revenue, COGS, and net profit</li>
+          <li>Service Worker implementation for full offline PWA caching and app installability</li>
+          <li>Bootstrap 4 responsive layout with a custom dark-themed enterprise UI</li>
+        </ul>
+        <div class="links">
+          <a class="lnk lnk-fill" href="https://jddubb.github.io/Project-3-Website/#!/customers" target="_blank">Live demo</a>
+          <a class="lnk lnk-out" href="https://github.com/Jddubb" target="_blank">GitHub</a>
+        </div>
+        <div class="chips"><span class="chip">AngularJS</span><span class="chip">Chart.js</span><span class="chip">PWA</span><span class="chip">PapaParse</span><span class="chip">Bootstrap 4</span><span class="chip">Service Worker</span></div>
+      </div>
+      <aside class="proj-side">
+        <div class="metric"><div class="metric-num">6</div><div class="metric-cap">Business modules: Finance, Sales, CRM, Production, Supply Chain, Home</div></div>
+        <div class="metric"><div class="metric-num sm">Installable PWA</div><div class="metric-cap">Offline Service Worker caching and app installability</div></div>
+        <div class="metric"><div class="metric-num sm">Live</div><div class="metric-cap">Hosted on GitHub Pages with real-time CSV data feeds</div></div>
+      </aside>
+    </article>
+
+    <!-- NBA -->
+    <article class="proj" data-cat="data">
+      <div>
+        <div class="proj-kicker">Featured — business intelligence &amp; data science</div>
+        <h3>NBA Player Compensation &amp; Performance BI Analysis</h3>
+        <div class="proj-role">A full BI lifecycle project on whether NBA salaries align with player efficiency, following CRISP-DM.</div>
+        <p class="proj-desc">From raw multi-source ingestion through statistical modeling to prescriptive roster optimization and front-office recommendations.</p>
+        <ul class="hl">
+          <li>Multi-source Python pipeline (nba_api, Pandas, fuzzywuzzy) merging 2,500+ player-season records with 99.4% name-match accuracy via fuzzy string matching</li>
+          <li>Multiple Linear Regression (Adj. R²=.74) identified True Shooting % as the dominant salary predictor, outperforming raw PPG</li>
+          <li>K-Means Clustering (k=4, Silhouette=0.61) revealed a persistent $18–20M salary arbitrage gap between efficient specialists and overpaid legacy contracts</li>
+          <li>Linear Programming roster optimizer maximized Win Shares under the $140.6M cap, projecting 12% more wins at $15M less spend</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">scikit-learn</span><span class="chip">Tableau</span><span class="chip">Regression</span><span class="chip">K-Means</span><span class="chip">CRISP-DM</span></div>
+      </div>
+      <aside class="proj-side">
+        <div class="metric"><div class="metric-num">R²= .74</div><div class="metric-cap">74% of salary variance explained by efficiency metrics</div></div>
+        <div class="metric"><div class="metric-num">$18–20M</div><div class="metric-cap">Salary arbitrage gap found for undervalued defensive specialists</div></div>
+        <div class="metric"><div class="metric-num">+12%</div><div class="metric-cap">More Win Shares vs. the average playoff team, at $15M less cap spend</div></div>
+      </aside>
+    </article>
+
+    <!-- small projects -->
+    <div class="grid">
+      <a class="gitem" href="https://public.tableau.com/app/profile/justin.wint4904/viz/GlobalSuperstoreSalesPerformance_17722302365050/Dashboard2?publish=yes" target="_blank" data-cat="data">
+        <div class="gitem-top"><h4>Global Superstore Sales Dashboard</h4><span class="gitem-arrow">Tableau</span></div>
+        <div class="gitem-role">Data Analyst</div>
+        <p>Multi-year Tableau dashboards on regional sales performance, turning raw datasets into executive-level KPI insight.</p>
+        <div class="chips"><span class="chip">Tableau</span><span class="chip">Analytics</span><span class="chip">BI</span></div>
+      </a>
+      <a class="gitem" href="https://jddubb.github.io/Responsive-Web-Sites-Featuring-Jumbotron-/" target="_blank" data-cat="web">
+        <div class="gitem-top"><h4>Nexus Tech Responsive Website</h4><span class="gitem-arrow">Live</span></div>
+        <div class="gitem-role">Web Developer</div>
+        <p>Production-grade responsive site in Bootstrap 5.3 with glass-morphism UI, CSS animation, and SPA navigation.</p>
+        <div class="chips"><span class="chip">Bootstrap 5</span><span class="chip">HTML/CSS</span><span class="chip">JavaScript</span></div>
+      </a>
+      <a class="gitem" href="https://github.com/Jddubb/Hotel-Reservation-Billing-System" target="_blank" data-cat="java">
+        <div class="gitem-top"><h4>Hotel Reservation &amp; Billing System</h4><span class="gitem-arrow">GitHub</span></div>
+        <div class="gitem-role">Software Developer</div>
+        <p>Java OOP system automating room availability, reservations, and a billing engine with conditional discounts.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">OOP</span><span class="chip">Automation</span></div>
+      </a>
+      <a class="gitem" href="https://github.com/Jddubb/Inventory-Management-System" target="_blank" data-cat="java">
+        <div class="gitem-top"><h4>Inventory Management System</h4><span class="gitem-arrow">GitHub</span></div>
+        <div class="gitem-role">Systems Developer</div>
+        <p>Scalable Java system with JSON persistence for real-time stock tracking and automated low-stock detection.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">JSON</span><span class="chip">Data Mgmt</span></div>
+      </a>
+      <a class="gitem" href="https://github.com/Jddubb/Burger-Ordering-App" target="_blank" data-cat="java">
+        <div class="gitem-top"><h4>Burger Ordering Application</h4><span class="gitem-arrow">GitHub</span></div>
+        <div class="gitem-role">Software Developer</div>
+        <p>Modular OOP Java app managing menu, payments, and inventory through distinct class architecture.</p>
+        <div class="chips"><span class="chip">Java</span><span class="chip">OOP</span><span class="chip">Git</span></div>
+      </a>
+    </div>
   </div>
 </section>
 
 <section id="skills">
-  <div class="section-label">// 03. skills</div>
-  <h2>Technical <span>Toolkit</span></h2>
-  <div class="skills-grid">
-    <div class="skill-card"><div class="skill-icon">⚙️</div><div class="skill-name">Software Development</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Full SDLC from design to deployment with OOP principles and version control.</p><div class="skill-tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">Git</span><span class="tag">OOP</span><span class="tag">SDLC</span></div></div>
-    <div class="skill-card"><div class="skill-icon">🌐</div><div class="skill-name">Web & PWA Development</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Enterprise-grade SPAs with offline capability, routing, and real-time data visualization.</p><div class="skill-tags"><span class="tag">AngularJS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Chart.js</span><span class="tag">PWA</span></div></div>
-    <div class="skill-card"><div class="skill-icon">📈</div><div class="skill-name">Business Intelligence & Analytics</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">From raw data to executive dashboards: regression, clustering, and optimization.</p><div class="skill-tags"><span class="tag">Tableau</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">Excel</span><span class="tag">CRISP-DM</span></div></div>
-    <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">Database & Data Management</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Database design, query optimization, and data integrity across enterprise systems.</p><div class="skill-tags"><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">MS SQL Server</span><span class="tag">JSON</span></div></div>
-    <div class="skill-card"><div class="skill-icon">🔐</div><div class="skill-name">Information Security</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Network defense, encryption, and compliance principles for enterprise infrastructure.</p><div class="skill-tags"><span class="tag">Network Defense</span><span class="tag">Encryption</span><span class="tag">CompTIA S+ (planned)</span></div></div>
-    <div class="skill-card"><div class="skill-icon">🛡️</div><div class="skill-name">Offensive Security &amp; SOC</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Hands-on penetration testing and incident triage: recon, vulnerability assessment, exploitation, and mapping findings to MITRE ATT&amp;CK.</p><div class="skill-tags"><span class="tag">Kali Linux</span><span class="tag">Nmap</span><span class="tag">Metasploit</span><span class="tag">Burp Suite</span><span class="tag">Nessus</span><span class="tag">MITRE ATT&amp;CK</span></div></div>
-    <div class="skill-card"><div class="skill-icon">📋</div><div class="skill-name">Business Management</div><p style="font-size:0.83rem;color:var(--gray);margin:0.3rem 0 0.6rem;">Bridging tech and business through project management, ROI analysis, and strategy.</p><div class="skill-tags"><span class="tag">Project Mgmt</span><span class="tag">ROI Analysis</span><span class="tag">Linear Programming</span></div></div>
+  <div class="wrap">
+    <div class="sec-head"><h2>Technical toolkit</h2></div>
+    <div class="skills">
+      <div class="skill"><h4>Offensive Security &amp; SOC</h4><p>Hands-on penetration testing and incident triage: recon, vulnerability assessment, exploitation, and mapping findings to MITRE ATT&amp;CK.</p><div class="chips"><span class="chip">Kali Linux</span><span class="chip">Nmap</span><span class="chip">Metasploit</span><span class="chip">Burp Suite</span><span class="chip">Nessus</span><span class="chip">MITRE ATT&amp;CK</span></div></div>
+      <div class="skill"><h4>Information Security</h4><p>Network defense, encryption, and compliance principles for enterprise infrastructure.</p><div class="chips"><span class="chip">Network Defense</span><span class="chip">Encryption</span><span class="chip">CompTIA S+ (planned)</span></div></div>
+      <div class="skill"><h4>Business Intelligence &amp; Analytics</h4><p>From raw data to executive dashboards: regression, clustering, and optimization.</p><div class="chips"><span class="chip">Tableau</span><span class="chip">Pandas</span><span class="chip">scikit-learn</span><span class="chip">Excel</span><span class="chip">CRISP-DM</span></div></div>
+      <div class="skill"><h4>Software Development</h4><p>Full SDLC from design to deployment, with OOP principles and version control.</p><div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">Git</span><span class="chip">OOP</span><span class="chip">SDLC</span></div></div>
+      <div class="skill"><h4>Web &amp; PWA Development</h4><p>Enterprise-grade SPAs with offline capability, routing, and real-time data visualization.</p><div class="chips"><span class="chip">AngularJS</span><span class="chip">JavaScript</span><span class="chip">Bootstrap</span><span class="chip">Chart.js</span><span class="chip">PWA</span></div></div>
+      <div class="skill"><h4>Database &amp; Data Management</h4><p>Database design, query optimization, and data integrity across enterprise systems.</p><div class="chips"><span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">MS SQL Server</span><span class="chip">JSON</span></div></div>
+    </div>
   </div>
 </section>
 
 <section id="experience">
-  <div class="section-label">// 04. experience</div>
-  <h2>Relevant <span>Experience</span></h2>
-  <div class="exp-item">
-    <div class="exp-line"></div>
-    <div class="exp-content">
-      <div class="exp-header">
-        <div><div class="exp-title">Red Team Engagement, Ethical Hacking Capstone</div><div class="exp-company">Cal Poly Pomona</div></div>
-        <div class="exp-date">Fall 2026</div>
+  <div class="wrap">
+    <div class="sec-head"><h2>Relevant experience</h2></div>
+    <div class="exp">
+      <div class="exp-when">Fall 2026</div>
+      <div>
+        <h4>Red Team Engagement, Ethical Hacking Capstone</h4>
+        <div class="exp-co">Cal Poly Pomona</div>
+        <ul>
+          <li>Ran a full-scope engagement against a Windows Active Directory lab, from reconnaissance and vulnerability assessment through exploitation, privilege escalation, and lateral movement.</li>
+          <li>Chained a web-application RCE, a recovered-credential login, and a ZeroLogon (CVE-2020-1472) domain controller compromise into full domain control using Nmap, Nessus, Metasploit, and Impacket.</li>
+          <li>Wrote the business and technical impact analysis, tracing each compromise to its root cause and mapping findings to MITRE ATT&amp;CK.</li>
+          <li>Delivered a prioritized remediation roadmap covering patching, MFA, EDR, network segmentation, LAPS, and least privilege.</li>
+        </ul>
       </div>
-      <ul class="exp-bullets">
-        <li>Ran a full-scope engagement against a Windows Active Directory lab, from reconnaissance and vulnerability assessment through exploitation, privilege escalation, and lateral movement.</li>
-        <li>Chained a web-application RCE, a recovered-credential login, and a ZeroLogon (CVE-2020-1472) domain controller compromise into full domain control using Nmap, Nessus, Metasploit, and Impacket.</li>
-        <li>Wrote the business and technical impact analysis, tracing each compromise to its root cause and mapping findings to MITRE ATT&CK.</li>
-        <li>Delivered a prioritized remediation roadmap covering patching, MFA, EDR, network segmentation, LAPS, and least privilege.</li>
-      </ul>
     </div>
-  </div>
-  <div class="exp-item">
-    <div class="exp-line"></div>
-    <div class="exp-content">
-      <div class="exp-header">
-        <div><div class="exp-title">Guest Advocate: Technical Support & Operations</div><div class="exp-company">Target Corporation</div></div>
-        <div class="exp-date">Nov 2023</div>
+    <div class="exp">
+      <div class="exp-when">Nov 2023</div>
+      <div>
+        <h4>Guest Advocate: Technical Support &amp; Operations</h4>
+        <div class="exp-co">Target Corporation</div>
+        <ul>
+          <li>Resolved 120+ complex guest inquiries per shift, maintaining a 98% satisfaction rating through technical support and troubleshooting across all system levels.</li>
+          <li>Coordinated front-end activities in a high-volume environment processing $150K+ in daily transactions.</li>
+          <li>Managed data accuracy for 200+ daily transactions and guest records, with 100% compliance to backend operational standards.</li>
+          <li>Navigated 4 distinct POS and inventory systems simultaneously to resolve discrepancies, cutting guest wait times by about 15%.</li>
+        </ul>
       </div>
-      <ul class="exp-bullets">
-        <li>Resolved 120+ complex guest inquiries per shift, maintaining a 98% satisfaction rating by delivering high-quality technical support and troubleshooting across all system navigation levels.</li>
-        <li>Coordinated front-end activities in a high-volume environment processing $150K+ in daily transactions, applying task management principles to ensure seamless guest flow.</li>
-        <li>Managed data accuracy for 200+ daily transactions and guest records, ensuring 100% compliance with backend operational standards and financial audit requirements.</li>
-        <li>Collaborated with team leadership and guest service teams to exceed daily performance goals through coordinated activities and high-quality support delivery.</li>
-        <li>Navigated 4 distinct POS and inventory management systems simultaneously to resolve service discrepancies, reducing guest wait times by approximately 15%.</li>
-      </ul>
     </div>
   </div>
 </section>
 
 <section id="about">
-  <div class="section-label">// 05. about</div>
-  <h2>About <span>Me</span></h2>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>I'm a Computer Information Systems graduate from Cal Poly Pomona, class of 2026, open to full-time roles across security operations and GRC, cloud, data analytics and BI, and software development, and to internships. I bring a 360-degree view of the modern tech ecosystem, ready to contribute from day one.</p>
-      <p>My background sits at the intersection of technical execution and business strategy. I build real software including enterprise web apps, data pipelines, and predictive models, and I understand how to connect those systems to real organizational outcomes. I don't just write code. I think about why it matters to the business.</p>
-      <p>On the cloud side, I've earned my AWS Academy Cloud Foundations badge with hands-on experience configuring EC2 instances, setting up isolated VPC networks, and securing S3 storage using strict IAM policies and encryption protocols. I'm actively building toward my AWS Certified Cloud Practitioner to go even deeper into cloud architecture and infrastructure.</p>
-      <p>My NBA BI project shows I can take a complex, multi-source data problem through the full analytics lifecycle. My Elevate Athletics PWA shows I can architect production-grade enterprise web systems with real business logic built in.</p>
-      <p>Based in Pomona, CA and open to roles across the greater LA and Inland Empire area, or remote opportunities.</p>
-    </div>
-    <div class="about-certs">
-      <h3 style="font-size:0.9rem;margin-bottom:1rem;color:var(--gray);font-family:var(--mono);letter-spacing:0.05em;">EDUCATION AND CREDENTIALS</h3>
-      <div class="cert-item"><div class="cert-badge">🎓</div><div><div class="cert-name">B.S. Computer Information Systems</div><div class="cert-status">Cal Poly Pomona · Expected Fall 2026</div></div></div>
-      <div class="cert-item" style="border:1px solid rgba(255,153,0,0.4);border-radius:6px;padding:0.6rem 0.8rem;margin:0.5rem 0;background:rgba(255,153,0,0.05);">
-        <div class="cert-badge" style="background:rgba(255,153,0,0.18);">☁️</div>
-        <div>
-          <div class="cert-name" style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-            AWS Academy Graduate: Cloud Foundations
-            <span style="font-family:var(--mono);font-size:0.6rem;color:#ff9900;background:rgba(255,153,0,0.12);border:1px solid rgba(255,153,0,0.3);padding:0.1rem 0.4rem;border-radius:3px;letter-spacing:0.05em;">EARNED</span>
-          </div>
-          <div class="cert-status">Issued Apr 29, 2026 · 20 hrs · <a href="https://www.credly.com/go/Pb1ttFuX" target="_blank" style="color:var(--cyan);text-decoration:none;">View Credly Badge ↗</a></div>
-        </div>
+  <div class="wrap">
+    <div class="sec-head"><h2>About</h2></div>
+    <div class="about">
+      <div class="about-text">
+        <p>I'm a Computer Information Systems graduate from Cal Poly Pomona, class of 2026, open to full-time roles across security operations and GRC, cloud, data analytics and BI, and software development, and to internships.</p>
+        <p>My background sits at the intersection of technical execution and business strategy. I build real software, from security tooling to data pipelines and enterprise web apps, and I think about <strong>why it matters to the business</strong>, not just how to ship it.</p>
+        <p>On the cloud side, I've earned my AWS Academy Cloud Foundations badge with hands-on work configuring EC2 instances, isolated VPC networks, and S3 storage secured with strict IAM policies and encryption. I'm building toward the AWS Certified Cloud Practitioner next.</p>
+        <p>Based in Pomona, CA, and open to roles across the greater LA and Inland Empire area, or remote.</p>
       </div>
-      <div class="cert-item"><div class="cert-badge">🔐</div><div><div class="cert-name">CompTIA Security+</div><div class="cert-status">Planned</div></div></div>
-      <div class="cert-item"><div class="cert-badge">☁️</div><div><div class="cert-name">AWS Certified Cloud Practitioner</div><div class="cert-status">Planned</div></div></div>
-      <div class="cert-item"><div class="cert-badge">🌐</div><div><div class="cert-name">Cisco Certified Network Specialist (CCNS)</div><div class="cert-status">Planned</div></div></div>
+      <div class="creds">
+        <h3>Education &amp; credentials</h3>
+        <div class="cred"><div class="cred-name">B.S. Computer Information Systems</div><div class="cred-sub">Cal Poly Pomona · Class of 2026</div></div>
+        <div class="cred hl-cred">
+          <div class="cred-name">AWS Academy: Cloud Foundations <span class="badge-earned">EARNED</span></div>
+          <div class="cred-sub">Issued Apr 2026 · <a href="https://www.credly.com/go/Pb1ttFuX" target="_blank">View Credly badge</a></div>
+        </div>
+        <div class="cred"><div class="cred-name">CompTIA Security+</div><div class="cred-sub">Planned</div></div>
+        <div class="cred"><div class="cred-name">AWS Certified Cloud Practitioner</div><div class="cred-sub">Planned</div></div>
+        <div class="cred"><div class="cred-name">Cisco Certified Network Specialist</div><div class="cred-sub">Planned</div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="contact-section" id="contact">
-  <div class="section-label" style="margin-bottom:0.5rem;">// 06. contact</div>
-  <h2>Let's <span>Connect</span></h2>
-  <p>Open to full-time roles across security, cloud, data, and software, starting now, and to internships. Feel free to reach out.</p>
-  <div class="contact-links">
-    <button onclick="copyEmail()" class="contact-link" id="email-btn" style="cursor:pointer;background:transparent;">✉ Email Me</button>
-    <a href="https://www.linkedin.com/in/justin-wint-58a6b6212/" target="_blank" class="contact-link">🔗 LinkedIn</a>
-    <a href="https://github.com/Jddubb" target="_blank" class="contact-link">⌥ GitHub</a>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's connect</h2>
+    <p>Open to full-time roles across security, cloud, data, and software, starting now, and to internships.</p>
+    <div class="contact-actions">
+      <button onclick="copyEmail()" class="btn btn-primary" id="email-btn">Copy email</button>
+      <a href="https://www.linkedin.com/in/justin-wint-58a6b6212/" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://github.com/Jddubb" target="_blank" class="btn btn-ghost">GitHub</a>
+    </div>
+    <p class="confirm" id="email-confirm"></p>
+    <p class="manual">Or reach me at <span>wintjustin14@gmail.com</span></p>
   </div>
-  <p id="email-confirm" style="font-family:var(--mono);font-size:0.75rem;color:var(--cyan);margin-top:0.8rem;height:1.2rem;transition:opacity 0.3s;opacity:0;"></p>
-  <p style="margin-top:0.6rem;font-family:var(--mono);font-size:0.8rem;color:var(--gray);">
-    Or copy manually: <span style="color:var(--white);user-select:all;cursor:text;">wintjustin14@gmail.com</span>
-  </p>
-</div>
+</section>
 
-<footer><span style="color:var(--cyan)">Justin Wint</span> · Business Technology Portfolio · Cal Poly Pomona CIS '26</footer>
+<footer>
+  <div class="foot-in">
+    <span>Justin Wint, portfolio</span>
+    <span class="foot-coord">34.0552&deg; N, 117.7500&deg; W</span>
+    <span>Cal Poly Pomona CIS, class of 2026</span>
+  </div>
+</footer>
 
 <script>
-  function copyEmail() {
-    navigator.clipboard.writeText('wintjustin14@gmail.com').then(() => {
-      const btn = document.getElementById('email-btn');
-      const confirm = document.getElementById('email-confirm');
-      btn.textContent = '✓ Copied!';
-      confirm.textContent = 'wintjustin14@gmail.com copied to clipboard!';
-      confirm.style.opacity = '1';
-      setTimeout(() => {
-        btn.textContent = '✉ Email Me';
-        confirm.style.opacity = '0';
-      }, 2500);
+  function copyEmail(){
+    navigator.clipboard.writeText('wintjustin14@gmail.com').then(function(){
+      var b=document.getElementById('email-btn'), c=document.getElementById('email-confirm');
+      b.textContent='Copied'; c.textContent='wintjustin14@gmail.com copied to clipboard'; c.style.opacity='1';
+      setTimeout(function(){ b.textContent='Copy email'; c.style.opacity='0'; },2500);
     });
   }
-  document.addEventListener('mousemove', e => {
-    const g = document.getElementById('glow');
-    g.style.left = e.clientX + 'px'; g.style.top = e.clientY + 'px';
-  });
-  function filterProjects(cat, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  // live local time (Pacific), the handmade micro-detail
+  function tick(){
+    var el=document.getElementById('clock'); if(!el) return;
+    el.textContent=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'}).format(new Date())+' PT';
+  }
+  tick(); setInterval(tick, 20000);
+  // active-section nav underline (scrollspy)
+  var navmap={}; document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){ navmap[a.getAttribute('href').slice(1)]=a; });
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){
+      Object.values(navmap).forEach(function(a){ a.classList.remove('active'); });
+      var id=e.target.id; if(navmap[id]) navmap[id].classList.add('active');
+    }});
+  },{ rootMargin:'-45% 0px -50% 0px' });
+  ['work','skills','experience','about','contact'].forEach(function(id){ var s=document.getElementById(id); if(s) spy.observe(s); });
+  function filterProjects(cat, btn){
+    document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
     btn.classList.add('active');
-    document.querySelectorAll('.proj-card').forEach(c => {
-      c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
-    });
-    document.querySelectorAll('.proj-featured').forEach(c => {
-      c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+    document.querySelectorAll('[data-cat]').forEach(function(el){
+      el.style.display = (cat==='all' || el.dataset.cat===cat) ? '' : 'none';
     });
   }
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.proj-card,.skill-card,.exp-item,.proj-featured').forEach(el => {
-    el.style.opacity='0'; el.style.transform='translateY(20px)'; el.style.transition='opacity 0.5s ease, transform 0.5s ease';
-    obs.observe(el);
-  });
 </script>
 </body>
 </html>
